@@ -16,7 +16,7 @@ public struct ProjectDeleteResponse: Sendable, Codable, Hashable {
     public var name: String
     /** The deleted project's website */
     public var url: String?
-    /** What happens next; the deletion cannot be undone */
+    /** What happens next; the project can be restored in the app for 14 days, then it is deleted for good */
     public var note: String
     public var requestId: String
 
