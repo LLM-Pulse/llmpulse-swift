@@ -11,7 +11,8 @@ Name | Type | Description | Notes
 **projectIds** | **[Int]** | The projects the key is limited to; empty for an account-wide key. | 
 **createdAt** | **Date** |  | 
 **lastUsedAt** | **Date** | Updated at most once a minute. | 
-**revokedAt** | **Date** |  | 
+**revokedAt** | **Date** | When the key was revoked; null for a key that was never revoked, including one that only expired. | 
+**expiresAt** | **Date** | When the key stops working, set when it is created; null for a key that never expires. A key past this time answers ERR_REVOKED_API_KEY, as a revoked key does. | [optional] 
 **token** | **String** | The secret to send as Bearer token. Shown only in this response. | 
 **requestId** | **String** |  | [optional] 
 

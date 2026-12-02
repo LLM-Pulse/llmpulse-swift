@@ -25,12 +25,15 @@ public struct CreateApiKey201Response: Sendable, Codable, Hashable {
     public var createdAt: Date
     /** Updated at most once a minute. */
     public var lastUsedAt: Date?
+    /** When the key was revoked; null for a key that was never revoked, including one that only expired. */
     public var revokedAt: Date?
+    /** When the key stops working, set when it is created; null for a key that never expires. A key past this time answers ERR_REVOKED_API_KEY, as a revoked key does. */
+    public var expiresAt: Date?
     /** The secret to send as Bearer token. Shown only in this response. */
     public var token: String
     public var requestId: String?
 
-    public init(id: Int, name: String, _prefix: String, scope: Scope, projectScoped: Bool, projectIds: [Int], createdAt: Date, lastUsedAt: Date?, revokedAt: Date?, token: String, requestId: String? = nil) {
+    public init(id: Int, name: String, _prefix: String, scope: Scope, projectScoped: Bool, projectIds: [Int], createdAt: Date, lastUsedAt: Date?, revokedAt: Date?, expiresAt: Date? = nil, token: String, requestId: String? = nil) {
         self.id = id
         self.name = name
         self._prefix = _prefix
@@ -40,6 +43,7 @@ public struct CreateApiKey201Response: Sendable, Codable, Hashable {
         self.createdAt = createdAt
         self.lastUsedAt = lastUsedAt
         self.revokedAt = revokedAt
+        self.expiresAt = expiresAt
         self.token = token
         self.requestId = requestId
     }
@@ -54,6 +58,7 @@ public struct CreateApiKey201Response: Sendable, Codable, Hashable {
         case createdAt = "created_at"
         case lastUsedAt = "last_used_at"
         case revokedAt = "revoked_at"
+        case expiresAt = "expires_at"
         case token
         case requestId = "request_id"
     }
@@ -71,6 +76,7 @@ public struct CreateApiKey201Response: Sendable, Codable, Hashable {
         try container.encode(createdAt, forKey: .createdAt)
         try container.encode(lastUsedAt, forKey: .lastUsedAt)
         try container.encode(revokedAt, forKey: .revokedAt)
+        try container.encodeIfPresent(expiresAt, forKey: .expiresAt)
         try container.encode(token, forKey: .token)
         try container.encodeIfPresent(requestId, forKey: .requestId)
     }

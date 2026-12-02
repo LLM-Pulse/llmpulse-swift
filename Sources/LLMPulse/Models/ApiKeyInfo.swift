@@ -25,9 +25,12 @@ public struct ApiKeyInfo: Sendable, Codable, Hashable {
     public var createdAt: Date
     /** Updated at most once a minute. */
     public var lastUsedAt: Date?
+    /** When the key was revoked; null for a key that was never revoked, including one that only expired. */
     public var revokedAt: Date?
+    /** When the key stops working, set when it is created; null for a key that never expires. A key past this time answers ERR_REVOKED_API_KEY, as a revoked key does. */
+    public var expiresAt: Date?
 
-    public init(id: Int, name: String, _prefix: String, scope: Scope, projectScoped: Bool, projectIds: [Int], createdAt: Date, lastUsedAt: Date?, revokedAt: Date?) {
+    public init(id: Int, name: String, _prefix: String, scope: Scope, projectScoped: Bool, projectIds: [Int], createdAt: Date, lastUsedAt: Date?, revokedAt: Date?, expiresAt: Date? = nil) {
         self.id = id
         self.name = name
         self._prefix = _prefix
@@ -37,6 +40,7 @@ public struct ApiKeyInfo: Sendable, Codable, Hashable {
         self.createdAt = createdAt
         self.lastUsedAt = lastUsedAt
         self.revokedAt = revokedAt
+        self.expiresAt = expiresAt
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -49,6 +53,7 @@ public struct ApiKeyInfo: Sendable, Codable, Hashable {
         case createdAt = "created_at"
         case lastUsedAt = "last_used_at"
         case revokedAt = "revoked_at"
+        case expiresAt = "expires_at"
     }
 
     // Encodable protocol methods
@@ -64,6 +69,7 @@ public struct ApiKeyInfo: Sendable, Codable, Hashable {
         try container.encode(createdAt, forKey: .createdAt)
         try container.encode(lastUsedAt, forKey: .lastUsedAt)
         try container.encode(revokedAt, forKey: .revokedAt)
+        try container.encodeIfPresent(expiresAt, forKey: .expiresAt)
     }
 }
 

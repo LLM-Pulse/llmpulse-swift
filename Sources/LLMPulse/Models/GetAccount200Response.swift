@@ -23,17 +23,20 @@ public struct GetAccount200Response: Sendable, Codable, Hashable {
     public var role: Role?
     /** The projects the calling API key is limited to; null for a key that sees the whole account, and for OAuth */
     public var apiKeyProjectIds: [Int]?
+    /** When the calling API key stops working; null for a key that never expires, and for OAuth */
+    public var apiKeyExpiresAt: Date?
     public var subscription: GetAccount200ResponseSubscription?
     public var limits: GetAccount200ResponseLimits?
     public var rateLimits: GetAccount200ResponseRateLimits?
     public var requestId: String?
 
-    public init(plan: String? = nil, planName: String? = nil, trackingFrequency: String? = nil, role: Role? = nil, apiKeyProjectIds: [Int]? = nil, subscription: GetAccount200ResponseSubscription? = nil, limits: GetAccount200ResponseLimits? = nil, rateLimits: GetAccount200ResponseRateLimits? = nil, requestId: String? = nil) {
+    public init(plan: String? = nil, planName: String? = nil, trackingFrequency: String? = nil, role: Role? = nil, apiKeyProjectIds: [Int]? = nil, apiKeyExpiresAt: Date? = nil, subscription: GetAccount200ResponseSubscription? = nil, limits: GetAccount200ResponseLimits? = nil, rateLimits: GetAccount200ResponseRateLimits? = nil, requestId: String? = nil) {
         self.plan = plan
         self.planName = planName
         self.trackingFrequency = trackingFrequency
         self.role = role
         self.apiKeyProjectIds = apiKeyProjectIds
+        self.apiKeyExpiresAt = apiKeyExpiresAt
         self.subscription = subscription
         self.limits = limits
         self.rateLimits = rateLimits
@@ -46,6 +49,7 @@ public struct GetAccount200Response: Sendable, Codable, Hashable {
         case trackingFrequency = "tracking_frequency"
         case role
         case apiKeyProjectIds = "api_key_project_ids"
+        case apiKeyExpiresAt = "api_key_expires_at"
         case subscription
         case limits
         case rateLimits = "rate_limits"
@@ -61,6 +65,7 @@ public struct GetAccount200Response: Sendable, Codable, Hashable {
         try container.encodeIfPresent(trackingFrequency, forKey: .trackingFrequency)
         try container.encodeIfPresent(role, forKey: .role)
         try container.encodeIfPresent(apiKeyProjectIds, forKey: .apiKeyProjectIds)
+        try container.encodeIfPresent(apiKeyExpiresAt, forKey: .apiKeyExpiresAt)
         try container.encodeIfPresent(subscription, forKey: .subscription)
         try container.encodeIfPresent(limits, forKey: .limits)
         try container.encodeIfPresent(rateLimits, forKey: .rateLimits)
