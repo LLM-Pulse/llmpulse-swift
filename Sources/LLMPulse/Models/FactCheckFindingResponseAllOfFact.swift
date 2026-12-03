@@ -32,6 +32,8 @@ public struct FactCheckFindingResponseAllOfFact: Sendable, Codable, Hashable {
     public var topic: Topic
     /** active (in use), conflict (waiting for the team to pick a side), off (turned off by the team); a finding's fact may also be superseded or rejected */
     public var status: String
+    /** The period a fact sheet's figure covers; null for a fact that is simply true now and for every fact read from the website */
+    public var period: String?
     /** site or verification: read from the brand's website; customer_choice, customer_edit, manual: set by the brand's team */
     public var origin: Origin
     /** Set by the brand's team rather than read from the site */
@@ -44,11 +46,12 @@ public struct FactCheckFindingResponseAllOfFact: Sendable, Codable, Hashable {
     /** Groups a conflict's options (the team's fact and what the site says against it) */
     public var conflictKey: String?
 
-    public init(id: Int, statement: String, topic: Topic, status: String, origin: Origin, team: Bool, sourceUrl: String? = nil, observedOn: Date? = nil, originalStatement: String? = nil, conflictKey: String? = nil) {
+    public init(id: Int, statement: String, topic: Topic, status: String, period: String? = nil, origin: Origin, team: Bool, sourceUrl: String? = nil, observedOn: Date? = nil, originalStatement: String? = nil, conflictKey: String? = nil) {
         self.id = id
         self.statement = statement
         self.topic = topic
         self.status = status
+        self.period = period
         self.origin = origin
         self.team = team
         self.sourceUrl = sourceUrl
@@ -62,6 +65,7 @@ public struct FactCheckFindingResponseAllOfFact: Sendable, Codable, Hashable {
         case statement
         case topic
         case status
+        case period
         case origin
         case team
         case sourceUrl = "source_url"
@@ -78,6 +82,7 @@ public struct FactCheckFindingResponseAllOfFact: Sendable, Codable, Hashable {
         try container.encode(statement, forKey: .statement)
         try container.encode(topic, forKey: .topic)
         try container.encode(status, forKey: .status)
+        try container.encodeIfPresent(period, forKey: .period)
         try container.encode(origin, forKey: .origin)
         try container.encode(team, forKey: .team)
         try container.encodeIfPresent(sourceUrl, forKey: .sourceUrl)

@@ -15,12 +15,18 @@ public struct PromptsCreateRequest: Sendable, Codable, Hashable {
     public var prompts: [String]
     public var countryCode: String
     public var languageCode: String
+    /** Optional saved tracking location IDs (same country_code as the request) to create prompts for. Each prompt text is created once per target. Currently rolling out; accounts outside the rollout receive 403 ERR_INTEGRATION_UNAVAILABLE. */
+    public var locationIds: [Int]?
+    /** When location_ids is given, whether to also create the country-level prompt without a location (defaults to true). Set false to create prompts only for the selected location_ids. */
+    public var includeCountry: Bool? = true
 
-    public init(projectId: Int, prompts: [String], countryCode: String, languageCode: String) {
+    public init(projectId: Int, prompts: [String], countryCode: String, languageCode: String, locationIds: [Int]? = nil, includeCountry: Bool? = true) {
         self.projectId = projectId
         self.prompts = prompts
         self.countryCode = countryCode
         self.languageCode = languageCode
+        self.locationIds = locationIds
+        self.includeCountry = includeCountry
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -28,6 +34,8 @@ public struct PromptsCreateRequest: Sendable, Codable, Hashable {
         case prompts
         case countryCode = "country_code"
         case languageCode = "language_code"
+        case locationIds = "location_ids"
+        case includeCountry = "include_country"
     }
 
     // Encodable protocol methods
@@ -38,6 +46,8 @@ public struct PromptsCreateRequest: Sendable, Codable, Hashable {
         try container.encode(prompts, forKey: .prompts)
         try container.encode(countryCode, forKey: .countryCode)
         try container.encode(languageCode, forKey: .languageCode)
+        try container.encodeIfPresent(locationIds, forKey: .locationIds)
+        try container.encodeIfPresent(includeCountry, forKey: .includeCountry)
     }
 }
 

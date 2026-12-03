@@ -64,7 +64,7 @@ Name | Type | Description  | Notes
 
 # **getOwnedMediaSummary**
 ```swift
-    open class func getOwnedMediaSummary(projectId: Int, provider: Provider_getOwnedMediaSummary, model: Model_getOwnedMediaSummary? = nil, collectionId: String? = nil, countryCode: String? = nil, languageCode: String? = nil, brandKind: BrandKind_getOwnedMediaSummary? = nil, range: Int? = nil, from: Date? = nil, to: Date? = nil, completion: @escaping (_ data: OwnedMediaSummaryResponse?, _ error: Error?) -> Void)
+    open class func getOwnedMediaSummary(projectId: Int, provider: Provider_getOwnedMediaSummary, model: Model_getOwnedMediaSummary? = nil, collectionId: String? = nil, countryCode: String? = nil, locationId: String? = nil, languageCode: String? = nil, brandKind: BrandKind_getOwnedMediaSummary? = nil, range: Int? = nil, from: Date? = nil, to: Date? = nil, completion: @escaping (_ data: OwnedMediaSummaryResponse?, _ error: Error?) -> Void)
 ```
 
 Get an owned-media summary
@@ -81,6 +81,7 @@ let provider = "provider_example" // String | The platform to summarize, or over
 let model = "model_example" // String | Filter by one AI model. It must be a model enabled for the API key's user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. (optional)
 let collectionId = "collectionId_example" // String | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
 let countryCode = "countryCode_example" // String | One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+let locationId = "locationId_example" // String | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
 let languageCode = "languageCode_example" // String | One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
 let brandKind = "brandKind_example" // String | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
 let range = 987 // Int | Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. (optional)
@@ -88,7 +89,7 @@ let from = Date() // Date | Start of the window. Sent alone, the window runs fro
 let to = Date() // Date | End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier. Sent without from, the window covers the 30 days that end on it. (optional)
 
 // Get an owned-media summary
-OwnedMediaCommunitiesAPI.getOwnedMediaSummary(projectId: projectId, provider: provider, model: model, collectionId: collectionId, countryCode: countryCode, languageCode: languageCode, brandKind: brandKind, range: range, from: from, to: to) { (response, error) in
+OwnedMediaCommunitiesAPI.getOwnedMediaSummary(projectId: projectId, provider: provider, model: model, collectionId: collectionId, countryCode: countryCode, locationId: locationId, languageCode: languageCode, brandKind: brandKind, range: range, from: from, to: to) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -109,6 +110,7 @@ Name | Type | Description  | Notes
  **model** | **String** | Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. | [optional] 
  **collectionId** | **String** | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | [optional] 
  **countryCode** | **String** | One ISO country code or a comma-separated list (e.g. US,GB,DE) | [optional] 
+ **locationId** | **String** | Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | [optional] 
  **languageCode** | **String** | One ISO language code or a comma-separated list (e.g. en,es,de) | [optional] 
  **brandKind** | **String** | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. | [optional] 
  **range** | **Int** | Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. | [optional] 
@@ -132,7 +134,7 @@ Name | Type | Description  | Notes
 
 # **listOwnedMedia**
 ```swift
-    open class func listOwnedMedia(projectId: Int, provider: Provider_listOwnedMedia, page: Int? = nil, perPage: Int? = nil, view: View_listOwnedMedia? = nil, store: Store_listOwnedMedia? = nil, owned: Bool? = nil, model: Model_listOwnedMedia? = nil, collectionId: String? = nil, countryCode: String? = nil, languageCode: String? = nil, brandKind: BrandKind_listOwnedMedia? = nil, range: Int? = nil, from: Date? = nil, to: Date? = nil, output: Output_listOwnedMedia? = nil, completion: @escaping (_ data: OwnedMediaListResponse?, _ error: Error?) -> Void)
+    open class func listOwnedMedia(projectId: Int, provider: Provider_listOwnedMedia, page: Int? = nil, perPage: Int? = nil, view: View_listOwnedMedia? = nil, store: Store_listOwnedMedia? = nil, owned: Bool? = nil, model: Model_listOwnedMedia? = nil, collectionId: String? = nil, countryCode: String? = nil, locationId: String? = nil, languageCode: String? = nil, brandKind: BrandKind_listOwnedMedia? = nil, range: Int? = nil, from: Date? = nil, to: Date? = nil, output: Output_listOwnedMedia? = nil, completion: @escaping (_ data: OwnedMediaListResponse?, _ error: Error?) -> Void)
 ```
 
 List owned-media citations
@@ -154,6 +156,7 @@ let owned = true // Bool | Return only rows belonging to the account's own conne
 let model = "model_example" // String | Filter by one AI model. It must be a model enabled for the API key's user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. (optional)
 let collectionId = "collectionId_example" // String | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
 let countryCode = "countryCode_example" // String | One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+let locationId = "locationId_example" // String | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
 let languageCode = "languageCode_example" // String | One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
 let brandKind = "brandKind_example" // String | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
 let range = 987 // Int | Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. (optional)
@@ -162,7 +165,7 @@ let to = Date() // Date | End of the window. A date-only value such as 2026-09-0
 let output = "output_example" // String | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON. (optional)
 
 // List owned-media citations
-OwnedMediaCommunitiesAPI.listOwnedMedia(projectId: projectId, provider: provider, page: page, perPage: perPage, view: view, store: store, owned: owned, model: model, collectionId: collectionId, countryCode: countryCode, languageCode: languageCode, brandKind: brandKind, range: range, from: from, to: to, output: output) { (response, error) in
+OwnedMediaCommunitiesAPI.listOwnedMedia(projectId: projectId, provider: provider, page: page, perPage: perPage, view: view, store: store, owned: owned, model: model, collectionId: collectionId, countryCode: countryCode, locationId: locationId, languageCode: languageCode, brandKind: brandKind, range: range, from: from, to: to, output: output) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -188,6 +191,7 @@ Name | Type | Description  | Notes
  **model** | **String** | Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. | [optional] 
  **collectionId** | **String** | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | [optional] 
  **countryCode** | **String** | One ISO country code or a comma-separated list (e.g. US,GB,DE) | [optional] 
+ **locationId** | **String** | Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | [optional] 
  **languageCode** | **String** | One ISO language code or a comma-separated list (e.g. en,es,de) | [optional] 
  **brandKind** | **String** | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. | [optional] 
  **range** | **Int** | Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. | [optional] 
@@ -212,7 +216,7 @@ Name | Type | Description  | Notes
 
 # **listOwnedMediaCitingPrompts**
 ```swift
-    open class func listOwnedMediaCitingPrompts(projectId: Int, provider: Provider_listOwnedMediaCitingPrompts, page: Int? = nil, perPage: Int? = nil, url: String? = nil, profile: String? = nil, model: Model_listOwnedMediaCitingPrompts? = nil, collectionId: String? = nil, countryCode: String? = nil, languageCode: String? = nil, brandKind: BrandKind_listOwnedMediaCitingPrompts? = nil, range: Int? = nil, from: Date? = nil, to: Date? = nil, output: Output_listOwnedMediaCitingPrompts? = nil, completion: @escaping (_ data: OwnedMediaCitingPromptsResponse?, _ error: Error?) -> Void)
+    open class func listOwnedMediaCitingPrompts(projectId: Int, provider: Provider_listOwnedMediaCitingPrompts, page: Int? = nil, perPage: Int? = nil, url: String? = nil, profile: String? = nil, model: Model_listOwnedMediaCitingPrompts? = nil, collectionId: String? = nil, countryCode: String? = nil, locationId: String? = nil, languageCode: String? = nil, brandKind: BrandKind_listOwnedMediaCitingPrompts? = nil, range: Int? = nil, from: Date? = nil, to: Date? = nil, output: Output_listOwnedMediaCitingPrompts? = nil, completion: @escaping (_ data: OwnedMediaCitingPromptsResponse?, _ error: Error?) -> Void)
 ```
 
 List the answers citing an owned-media item
@@ -233,6 +237,7 @@ let profile = "profile_example" // String | A handle (with or without @), a prof
 let model = "model_example" // String | Filter by one AI model. It must be a model enabled for the API key's user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. (optional)
 let collectionId = "collectionId_example" // String | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
 let countryCode = "countryCode_example" // String | One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+let locationId = "locationId_example" // String | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
 let languageCode = "languageCode_example" // String | One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
 let brandKind = "brandKind_example" // String | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
 let range = 987 // Int | Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. (optional)
@@ -241,7 +246,7 @@ let to = Date() // Date | End of the window. A date-only value such as 2026-09-0
 let output = "output_example" // String | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON. (optional)
 
 // List the answers citing an owned-media item
-OwnedMediaCommunitiesAPI.listOwnedMediaCitingPrompts(projectId: projectId, provider: provider, page: page, perPage: perPage, url: url, profile: profile, model: model, collectionId: collectionId, countryCode: countryCode, languageCode: languageCode, brandKind: brandKind, range: range, from: from, to: to, output: output) { (response, error) in
+OwnedMediaCommunitiesAPI.listOwnedMediaCitingPrompts(projectId: projectId, provider: provider, page: page, perPage: perPage, url: url, profile: profile, model: model, collectionId: collectionId, countryCode: countryCode, locationId: locationId, languageCode: languageCode, brandKind: brandKind, range: range, from: from, to: to, output: output) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -266,6 +271,7 @@ Name | Type | Description  | Notes
  **model** | **String** | Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. | [optional] 
  **collectionId** | **String** | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | [optional] 
  **countryCode** | **String** | One ISO country code or a comma-separated list (e.g. US,GB,DE) | [optional] 
+ **locationId** | **String** | Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | [optional] 
  **languageCode** | **String** | One ISO language code or a comma-separated list (e.g. en,es,de) | [optional] 
  **brandKind** | **String** | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. | [optional] 
  **range** | **Int** | Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. | [optional] 
@@ -290,7 +296,7 @@ Name | Type | Description  | Notes
 
 # **listRedditCitations**
 ```swift
-    open class func listRedditCitations(projectId: Int, page: Int? = nil, perPage: Int? = nil, view: View_listRedditCitations? = nil, subreddit: String? = nil, author: String? = nil, status: Status_listRedditCitations? = nil, owned: Bool? = nil, brand: String? = nil, order: Order_listRedditCitations? = nil, direction: Direction_listRedditCitations? = nil, model: Model_listRedditCitations? = nil, collectionId: String? = nil, countryCode: String? = nil, languageCode: String? = nil, brandKind: BrandKind_listRedditCitations? = nil, range: Int? = nil, from: Date? = nil, to: Date? = nil, output: Output_listRedditCitations? = nil, completion: @escaping (_ data: RedditResponse?, _ error: Error?) -> Void)
+    open class func listRedditCitations(projectId: Int, page: Int? = nil, perPage: Int? = nil, view: View_listRedditCitations? = nil, subreddit: String? = nil, author: String? = nil, status: Status_listRedditCitations? = nil, owned: Bool? = nil, brand: String? = nil, order: Order_listRedditCitations? = nil, direction: Direction_listRedditCitations? = nil, model: Model_listRedditCitations? = nil, collectionId: String? = nil, countryCode: String? = nil, locationId: String? = nil, languageCode: String? = nil, brandKind: BrandKind_listRedditCitations? = nil, range: Int? = nil, from: Date? = nil, to: Date? = nil, output: Output_listRedditCitations? = nil, completion: @escaping (_ data: RedditResponse?, _ error: Error?) -> Void)
 ```
 
 List cited Reddit content
@@ -316,6 +322,7 @@ let direction = "direction_example" // String |  (optional) (default to .desc)
 let model = "model_example" // String | Filter by one AI model. It must be a model enabled for the API key's user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. (optional)
 let collectionId = "collectionId_example" // String | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
 let countryCode = "countryCode_example" // String | One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+let locationId = "locationId_example" // String | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
 let languageCode = "languageCode_example" // String | One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
 let brandKind = "brandKind_example" // String | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
 let range = 987 // Int | Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. (optional)
@@ -324,7 +331,7 @@ let to = Date() // Date | End of the window. A date-only value such as 2026-09-0
 let output = "output_example" // String | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON. (optional)
 
 // List cited Reddit content
-OwnedMediaCommunitiesAPI.listRedditCitations(projectId: projectId, page: page, perPage: perPage, view: view, subreddit: subreddit, author: author, status: status, owned: owned, brand: brand, order: order, direction: direction, model: model, collectionId: collectionId, countryCode: countryCode, languageCode: languageCode, brandKind: brandKind, range: range, from: from, to: to, output: output) { (response, error) in
+OwnedMediaCommunitiesAPI.listRedditCitations(projectId: projectId, page: page, perPage: perPage, view: view, subreddit: subreddit, author: author, status: status, owned: owned, brand: brand, order: order, direction: direction, model: model, collectionId: collectionId, countryCode: countryCode, locationId: locationId, languageCode: languageCode, brandKind: brandKind, range: range, from: from, to: to, output: output) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -354,6 +361,7 @@ Name | Type | Description  | Notes
  **model** | **String** | Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. | [optional] 
  **collectionId** | **String** | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | [optional] 
  **countryCode** | **String** | One ISO country code or a comma-separated list (e.g. US,GB,DE) | [optional] 
+ **locationId** | **String** | Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | [optional] 
  **languageCode** | **String** | One ISO language code or a comma-separated list (e.g. en,es,de) | [optional] 
  **brandKind** | **String** | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. | [optional] 
  **range** | **Int** | Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. | [optional] 

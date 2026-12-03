@@ -9,17 +9,20 @@ import Foundation
 
 public struct FactCheckFindingsResponseFilters: Sendable, Codable, Hashable {
 
+    public var factSheetId: Int?
     public var status: String?
     public var model: String?
     public var fixed: Bool?
 
-    public init(status: String? = nil, model: String? = nil, fixed: Bool? = nil) {
+    public init(factSheetId: Int? = nil, status: String? = nil, model: String? = nil, fixed: Bool? = nil) {
+        self.factSheetId = factSheetId
         self.status = status
         self.model = model
         self.fixed = fixed
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
+        case factSheetId = "fact_sheet_id"
         case status
         case model
         case fixed
@@ -29,6 +32,7 @@ public struct FactCheckFindingsResponseFilters: Sendable, Codable, Hashable {
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encodeIfPresent(factSheetId, forKey: .factSheetId)
         try container.encodeIfPresent(status, forKey: .status)
         try container.encodeIfPresent(model, forKey: .model)
         try container.encodeIfPresent(fixed, forKey: .fixed)

@@ -34,6 +34,8 @@ public struct AiModelInsightsReportFiltersEcho: Sendable, Codable, Hashable {
     public var granularity: Granularity
     /** Comma-separated country codes */
     public var countryCode: String?
+    /** Comma-separated location ids or none */
+    public var locationId: String?
     /** Comma-separated language codes */
     public var languageCode: String?
     /** Comma-separated collection ids */
@@ -50,11 +52,12 @@ public struct AiModelInsightsReportFiltersEcho: Sendable, Codable, Hashable {
     /** Position distribution only. The id, as a string, of the competitor compared as the second brand, by default the competitor with the most mentions; left out when the project has none to compare */
     public var brand2: String?
 
-    public init(from: Date, to: Date, granularity: Granularity, countryCode: String? = nil, languageCode: String? = nil, collectionId: String? = nil, promptType: String? = nil, brandKind: String? = nil, model: Model? = nil, competitors: [Int], brand1: String? = nil, brand2: String? = nil) {
+    public init(from: Date, to: Date, granularity: Granularity, countryCode: String? = nil, locationId: String? = nil, languageCode: String? = nil, collectionId: String? = nil, promptType: String? = nil, brandKind: String? = nil, model: Model? = nil, competitors: [Int], brand1: String? = nil, brand2: String? = nil) {
         self.from = from
         self.to = to
         self.granularity = granularity
         self.countryCode = countryCode
+        self.locationId = locationId
         self.languageCode = languageCode
         self.collectionId = collectionId
         self.promptType = promptType
@@ -70,6 +73,7 @@ public struct AiModelInsightsReportFiltersEcho: Sendable, Codable, Hashable {
         case to
         case granularity
         case countryCode = "country_code"
+        case locationId = "location_id"
         case languageCode = "language_code"
         case collectionId = "collection_id"
         case promptType = "prompt_type"
@@ -88,6 +92,7 @@ public struct AiModelInsightsReportFiltersEcho: Sendable, Codable, Hashable {
         try container.encode(to, forKey: .to)
         try container.encode(granularity, forKey: .granularity)
         try container.encodeIfPresent(countryCode, forKey: .countryCode)
+        try container.encodeIfPresent(locationId, forKey: .locationId)
         try container.encodeIfPresent(languageCode, forKey: .languageCode)
         try container.encodeIfPresent(collectionId, forKey: .collectionId)
         try container.encodeIfPresent(promptType, forKey: .promptType)

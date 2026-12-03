@@ -22,6 +22,8 @@ public struct MetricsFiltersEcho: Sendable, Codable, Hashable {
     public var domains: [String]?
     /** Comma-separated country codes */
     public var countryCode: String?
+    /** The location_id parameter as sent (one id, none, or a comma-separated list) */
+    public var locationId: String?
     /** Comma-separated language codes */
     public var languageCode: String?
     /** The prompt id filter */
@@ -35,7 +37,7 @@ public struct MetricsFiltersEcho: Sendable, Codable, Hashable {
     /** Only present when a query filter was given */
     public var query: String?
 
-    public init(metrics: [String]? = nil, granularity: String? = nil, model: String? = nil, collectionId: String? = nil, collectionIds: [Int]? = nil, domains: [String]? = nil, countryCode: String? = nil, languageCode: String? = nil, prompt: Int? = nil, promptType: String? = nil, brandKind: String? = nil, competitors: [Int]? = nil, includeProject: Bool? = nil, query: String? = nil) {
+    public init(metrics: [String]? = nil, granularity: String? = nil, model: String? = nil, collectionId: String? = nil, collectionIds: [Int]? = nil, domains: [String]? = nil, countryCode: String? = nil, locationId: String? = nil, languageCode: String? = nil, prompt: Int? = nil, promptType: String? = nil, brandKind: String? = nil, competitors: [Int]? = nil, includeProject: Bool? = nil, query: String? = nil) {
         self.metrics = metrics
         self.granularity = granularity
         self.model = model
@@ -43,6 +45,7 @@ public struct MetricsFiltersEcho: Sendable, Codable, Hashable {
         self.collectionIds = collectionIds
         self.domains = domains
         self.countryCode = countryCode
+        self.locationId = locationId
         self.languageCode = languageCode
         self.prompt = prompt
         self.promptType = promptType
@@ -60,6 +63,7 @@ public struct MetricsFiltersEcho: Sendable, Codable, Hashable {
         case collectionIds = "collection_ids"
         case domains
         case countryCode = "country_code"
+        case locationId = "location_id"
         case languageCode = "language_code"
         case prompt
         case promptType = "prompt_type"
@@ -80,6 +84,7 @@ public struct MetricsFiltersEcho: Sendable, Codable, Hashable {
         try container.encodeIfPresent(collectionIds, forKey: .collectionIds)
         try container.encodeIfPresent(domains, forKey: .domains)
         try container.encodeIfPresent(countryCode, forKey: .countryCode)
+        try container.encodeIfPresent(locationId, forKey: .locationId)
         try container.encodeIfPresent(languageCode, forKey: .languageCode)
         try container.encodeIfPresent(prompt, forKey: .prompt)
         try container.encodeIfPresent(promptType, forKey: .promptType)

@@ -80,6 +80,7 @@ open class SentimentsAPI {
      - parameter model: (query) Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. (optional)
      - parameter collectionId: (query) One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      - parameter countryCode: (query) One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     - parameter locationId: (query) Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      - parameter languageCode: (query) One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      - parameter brandKind: (query) Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
      - parameter analysis: (query) One sentiment level or a comma-separated list: very_positive, positive, neutral, negative, very_negative (optional)
@@ -94,8 +95,8 @@ open class SentimentsAPI {
      - parameter apiConfiguration: The configuration for the http request.
      - returns: SentimentTagsResponse
      */
-    open class func getSentimentTags(projectId: Int, range: Int? = nil, from: Date? = nil, to: Date? = nil, model: Model_getSentimentTags? = nil, collectionId: String? = nil, countryCode: String? = nil, languageCode: String? = nil, brandKind: BrandKind_getSentimentTags? = nil, analysis: String? = nil, topic: String? = nil, query: String? = nil, brand: String? = nil, sort: Sort_getSentimentTags? = nil, sortDir: SortDir_getSentimentTags? = nil, page: Int? = nil, perPage: Int? = nil, output: Output_getSentimentTags? = nil, apiConfiguration: LLMPulseAPIConfiguration = LLMPulseAPIConfiguration.shared) async throws(ErrorResponse) -> SentimentTagsResponse {
-        return try await getSentimentTagsWithRequestBuilder(projectId: projectId, range: range, from: from, to: to, model: model, collectionId: collectionId, countryCode: countryCode, languageCode: languageCode, brandKind: brandKind, analysis: analysis, topic: topic, query: query, brand: brand, sort: sort, sortDir: sortDir, page: page, perPage: perPage, output: output, apiConfiguration: apiConfiguration).execute().body
+    open class func getSentimentTags(projectId: Int, range: Int? = nil, from: Date? = nil, to: Date? = nil, model: Model_getSentimentTags? = nil, collectionId: String? = nil, countryCode: String? = nil, locationId: String? = nil, languageCode: String? = nil, brandKind: BrandKind_getSentimentTags? = nil, analysis: String? = nil, topic: String? = nil, query: String? = nil, brand: String? = nil, sort: Sort_getSentimentTags? = nil, sortDir: SortDir_getSentimentTags? = nil, page: Int? = nil, perPage: Int? = nil, output: Output_getSentimentTags? = nil, apiConfiguration: LLMPulseAPIConfiguration = LLMPulseAPIConfiguration.shared) async throws(ErrorResponse) -> SentimentTagsResponse {
+        return try await getSentimentTagsWithRequestBuilder(projectId: projectId, range: range, from: from, to: to, model: model, collectionId: collectionId, countryCode: countryCode, locationId: locationId, languageCode: languageCode, brandKind: brandKind, analysis: analysis, topic: topic, query: query, brand: brand, sort: sort, sortDir: sortDir, page: page, perPage: perPage, output: output, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -112,6 +113,7 @@ open class SentimentsAPI {
      - parameter model: (query) Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. (optional)
      - parameter collectionId: (query) One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      - parameter countryCode: (query) One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     - parameter locationId: (query) Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      - parameter languageCode: (query) One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      - parameter brandKind: (query) Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
      - parameter analysis: (query) One sentiment level or a comma-separated list: very_positive, positive, neutral, negative, very_negative (optional)
@@ -126,7 +128,7 @@ open class SentimentsAPI {
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<SentimentTagsResponse> 
      */
-    open class func getSentimentTagsWithRequestBuilder(projectId: Int, range: Int? = nil, from: Date? = nil, to: Date? = nil, model: Model_getSentimentTags? = nil, collectionId: String? = nil, countryCode: String? = nil, languageCode: String? = nil, brandKind: BrandKind_getSentimentTags? = nil, analysis: String? = nil, topic: String? = nil, query: String? = nil, brand: String? = nil, sort: Sort_getSentimentTags? = nil, sortDir: SortDir_getSentimentTags? = nil, page: Int? = nil, perPage: Int? = nil, output: Output_getSentimentTags? = nil, apiConfiguration: LLMPulseAPIConfiguration = LLMPulseAPIConfiguration.shared) -> RequestBuilder<SentimentTagsResponse> {
+    open class func getSentimentTagsWithRequestBuilder(projectId: Int, range: Int? = nil, from: Date? = nil, to: Date? = nil, model: Model_getSentimentTags? = nil, collectionId: String? = nil, countryCode: String? = nil, locationId: String? = nil, languageCode: String? = nil, brandKind: BrandKind_getSentimentTags? = nil, analysis: String? = nil, topic: String? = nil, query: String? = nil, brand: String? = nil, sort: Sort_getSentimentTags? = nil, sortDir: SortDir_getSentimentTags? = nil, page: Int? = nil, perPage: Int? = nil, output: Output_getSentimentTags? = nil, apiConfiguration: LLMPulseAPIConfiguration = LLMPulseAPIConfiguration.shared) -> RequestBuilder<SentimentTagsResponse> {
         let localVariablePath = "/reports/sentiment/tags"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters: [String: any Sendable]? = nil
@@ -140,6 +142,7 @@ open class SentimentsAPI {
             "model": (wrappedValue: model?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "collection_id": (wrappedValue: collectionId?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "country_code": (wrappedValue: countryCode?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "location_id": (wrappedValue: locationId?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "language_code": (wrappedValue: languageCode?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "brand_kind": (wrappedValue: brandKind?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "analysis": (wrappedValue: analysis?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
@@ -236,6 +239,7 @@ open class SentimentsAPI {
      - parameter model: (query) Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. (optional)
      - parameter collectionId: (query) One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      - parameter countryCode: (query) One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     - parameter locationId: (query) Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      - parameter languageCode: (query) One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      - parameter brandKind: (query) Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
      - parameter analysis: (query) One sentiment level or a comma-separated list: very_positive, positive, neutral, negative, very_negative (optional)
@@ -250,8 +254,8 @@ open class SentimentsAPI {
      - parameter apiConfiguration: The configuration for the http request.
      - returns: SentimentTopicsResponse
      */
-    open class func getSentimentTopics(projectId: Int, range: Int? = nil, from: Date? = nil, to: Date? = nil, model: Model_getSentimentTopics? = nil, collectionId: String? = nil, countryCode: String? = nil, languageCode: String? = nil, brandKind: BrandKind_getSentimentTopics? = nil, analysis: String? = nil, topic: String? = nil, query: String? = nil, brand: String? = nil, sort: Sort_getSentimentTopics? = nil, sortDir: SortDir_getSentimentTopics? = nil, page: Int? = nil, perPage: Int? = nil, output: Output_getSentimentTopics? = nil, apiConfiguration: LLMPulseAPIConfiguration = LLMPulseAPIConfiguration.shared) async throws(ErrorResponse) -> SentimentTopicsResponse {
-        return try await getSentimentTopicsWithRequestBuilder(projectId: projectId, range: range, from: from, to: to, model: model, collectionId: collectionId, countryCode: countryCode, languageCode: languageCode, brandKind: brandKind, analysis: analysis, topic: topic, query: query, brand: brand, sort: sort, sortDir: sortDir, page: page, perPage: perPage, output: output, apiConfiguration: apiConfiguration).execute().body
+    open class func getSentimentTopics(projectId: Int, range: Int? = nil, from: Date? = nil, to: Date? = nil, model: Model_getSentimentTopics? = nil, collectionId: String? = nil, countryCode: String? = nil, locationId: String? = nil, languageCode: String? = nil, brandKind: BrandKind_getSentimentTopics? = nil, analysis: String? = nil, topic: String? = nil, query: String? = nil, brand: String? = nil, sort: Sort_getSentimentTopics? = nil, sortDir: SortDir_getSentimentTopics? = nil, page: Int? = nil, perPage: Int? = nil, output: Output_getSentimentTopics? = nil, apiConfiguration: LLMPulseAPIConfiguration = LLMPulseAPIConfiguration.shared) async throws(ErrorResponse) -> SentimentTopicsResponse {
+        return try await getSentimentTopicsWithRequestBuilder(projectId: projectId, range: range, from: from, to: to, model: model, collectionId: collectionId, countryCode: countryCode, locationId: locationId, languageCode: languageCode, brandKind: brandKind, analysis: analysis, topic: topic, query: query, brand: brand, sort: sort, sortDir: sortDir, page: page, perPage: perPage, output: output, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -268,6 +272,7 @@ open class SentimentsAPI {
      - parameter model: (query) Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. (optional)
      - parameter collectionId: (query) One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      - parameter countryCode: (query) One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     - parameter locationId: (query) Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      - parameter languageCode: (query) One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      - parameter brandKind: (query) Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
      - parameter analysis: (query) One sentiment level or a comma-separated list: very_positive, positive, neutral, negative, very_negative (optional)
@@ -282,7 +287,7 @@ open class SentimentsAPI {
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<SentimentTopicsResponse> 
      */
-    open class func getSentimentTopicsWithRequestBuilder(projectId: Int, range: Int? = nil, from: Date? = nil, to: Date? = nil, model: Model_getSentimentTopics? = nil, collectionId: String? = nil, countryCode: String? = nil, languageCode: String? = nil, brandKind: BrandKind_getSentimentTopics? = nil, analysis: String? = nil, topic: String? = nil, query: String? = nil, brand: String? = nil, sort: Sort_getSentimentTopics? = nil, sortDir: SortDir_getSentimentTopics? = nil, page: Int? = nil, perPage: Int? = nil, output: Output_getSentimentTopics? = nil, apiConfiguration: LLMPulseAPIConfiguration = LLMPulseAPIConfiguration.shared) -> RequestBuilder<SentimentTopicsResponse> {
+    open class func getSentimentTopicsWithRequestBuilder(projectId: Int, range: Int? = nil, from: Date? = nil, to: Date? = nil, model: Model_getSentimentTopics? = nil, collectionId: String? = nil, countryCode: String? = nil, locationId: String? = nil, languageCode: String? = nil, brandKind: BrandKind_getSentimentTopics? = nil, analysis: String? = nil, topic: String? = nil, query: String? = nil, brand: String? = nil, sort: Sort_getSentimentTopics? = nil, sortDir: SortDir_getSentimentTopics? = nil, page: Int? = nil, perPage: Int? = nil, output: Output_getSentimentTopics? = nil, apiConfiguration: LLMPulseAPIConfiguration = LLMPulseAPIConfiguration.shared) -> RequestBuilder<SentimentTopicsResponse> {
         let localVariablePath = "/reports/sentiment/topics"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters: [String: any Sendable]? = nil
@@ -296,6 +301,7 @@ open class SentimentsAPI {
             "model": (wrappedValue: model?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "collection_id": (wrappedValue: collectionId?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "country_code": (wrappedValue: countryCode?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "location_id": (wrappedValue: locationId?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "language_code": (wrappedValue: languageCode?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "brand_kind": (wrappedValue: brandKind?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "analysis": (wrappedValue: analysis?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
@@ -410,6 +416,7 @@ open class SentimentsAPI {
      - parameter model: (query) Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. (optional)
      - parameter collectionId: (query) One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      - parameter countryCode: (query) One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     - parameter locationId: (query) Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      - parameter languageCode: (query) One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      - parameter from: (query) Start of the window. Sent alone, the window runs from it to the end of today. A from later than to, or a window longer than 1,500 days, returns 422 ERR_INVALID_PARAM. (optional)
      - parameter to: (query) End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier. Sent without from, the window covers the 30 days that end on it. (optional)
@@ -418,8 +425,8 @@ open class SentimentsAPI {
      - parameter apiConfiguration: The configuration for the http request.
      - returns: SentimentsResponse
      */
-    open class func listSentimentRecords(projectId: Int, competitorId: Int? = nil, brandOnly: Bool? = nil, analysis: String? = nil, model: Model_listSentimentRecords? = nil, collectionId: String? = nil, countryCode: String? = nil, languageCode: String? = nil, from: Date? = nil, to: Date? = nil, page: Int? = nil, perPage: Int? = nil, apiConfiguration: LLMPulseAPIConfiguration = LLMPulseAPIConfiguration.shared) async throws(ErrorResponse) -> SentimentsResponse {
-        return try await listSentimentRecordsWithRequestBuilder(projectId: projectId, competitorId: competitorId, brandOnly: brandOnly, analysis: analysis, model: model, collectionId: collectionId, countryCode: countryCode, languageCode: languageCode, from: from, to: to, page: page, perPage: perPage, apiConfiguration: apiConfiguration).execute().body
+    open class func listSentimentRecords(projectId: Int, competitorId: Int? = nil, brandOnly: Bool? = nil, analysis: String? = nil, model: Model_listSentimentRecords? = nil, collectionId: String? = nil, countryCode: String? = nil, locationId: String? = nil, languageCode: String? = nil, from: Date? = nil, to: Date? = nil, page: Int? = nil, perPage: Int? = nil, apiConfiguration: LLMPulseAPIConfiguration = LLMPulseAPIConfiguration.shared) async throws(ErrorResponse) -> SentimentsResponse {
+        return try await listSentimentRecordsWithRequestBuilder(projectId: projectId, competitorId: competitorId, brandOnly: brandOnly, analysis: analysis, model: model, collectionId: collectionId, countryCode: countryCode, locationId: locationId, languageCode: languageCode, from: from, to: to, page: page, perPage: perPage, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -436,6 +443,7 @@ open class SentimentsAPI {
      - parameter model: (query) Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. (optional)
      - parameter collectionId: (query) One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      - parameter countryCode: (query) One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     - parameter locationId: (query) Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      - parameter languageCode: (query) One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      - parameter from: (query) Start of the window. Sent alone, the window runs from it to the end of today. A from later than to, or a window longer than 1,500 days, returns 422 ERR_INVALID_PARAM. (optional)
      - parameter to: (query) End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier. Sent without from, the window covers the 30 days that end on it. (optional)
@@ -444,7 +452,7 @@ open class SentimentsAPI {
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<SentimentsResponse> 
      */
-    open class func listSentimentRecordsWithRequestBuilder(projectId: Int, competitorId: Int? = nil, brandOnly: Bool? = nil, analysis: String? = nil, model: Model_listSentimentRecords? = nil, collectionId: String? = nil, countryCode: String? = nil, languageCode: String? = nil, from: Date? = nil, to: Date? = nil, page: Int? = nil, perPage: Int? = nil, apiConfiguration: LLMPulseAPIConfiguration = LLMPulseAPIConfiguration.shared) -> RequestBuilder<SentimentsResponse> {
+    open class func listSentimentRecordsWithRequestBuilder(projectId: Int, competitorId: Int? = nil, brandOnly: Bool? = nil, analysis: String? = nil, model: Model_listSentimentRecords? = nil, collectionId: String? = nil, countryCode: String? = nil, locationId: String? = nil, languageCode: String? = nil, from: Date? = nil, to: Date? = nil, page: Int? = nil, perPage: Int? = nil, apiConfiguration: LLMPulseAPIConfiguration = LLMPulseAPIConfiguration.shared) -> RequestBuilder<SentimentsResponse> {
         let localVariablePath = "/sentiments"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters: [String: any Sendable]? = nil
@@ -458,6 +466,7 @@ open class SentimentsAPI {
             "model": (wrappedValue: model?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "collection_id": (wrappedValue: collectionId?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "country_code": (wrappedValue: countryCode?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "location_id": (wrappedValue: locationId?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "language_code": (wrappedValue: languageCode?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "from": (wrappedValue: from?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "to": (wrappedValue: to?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),

@@ -13,16 +13,18 @@ public struct UrlListFilters: Sendable, Codable, Hashable {
     public var model: String?
     public var collectionId: String?
     public var countryCode: String?
+    public var locationId: String?
     public var languageCode: String?
     public var prompt: Int?
     public var brandKind: String?
     public var from: String?
     public var to: String?
 
-    public init(model: String? = nil, collectionId: String? = nil, countryCode: String? = nil, languageCode: String? = nil, prompt: Int? = nil, brandKind: String? = nil, from: String? = nil, to: String? = nil) {
+    public init(model: String? = nil, collectionId: String? = nil, countryCode: String? = nil, locationId: String? = nil, languageCode: String? = nil, prompt: Int? = nil, brandKind: String? = nil, from: String? = nil, to: String? = nil) {
         self.model = model
         self.collectionId = collectionId
         self.countryCode = countryCode
+        self.locationId = locationId
         self.languageCode = languageCode
         self.prompt = prompt
         self.brandKind = brandKind
@@ -34,6 +36,7 @@ public struct UrlListFilters: Sendable, Codable, Hashable {
         case model
         case collectionId = "collection_id"
         case countryCode = "country_code"
+        case locationId = "location_id"
         case languageCode = "language_code"
         case prompt
         case brandKind = "brand_kind"
@@ -48,6 +51,7 @@ public struct UrlListFilters: Sendable, Codable, Hashable {
         try container.encodeIfPresent(model, forKey: .model)
         try container.encodeIfPresent(collectionId, forKey: .collectionId)
         try container.encodeIfPresent(countryCode, forKey: .countryCode)
+        try container.encodeIfPresent(locationId, forKey: .locationId)
         try container.encodeIfPresent(languageCode, forKey: .languageCode)
         try container.encodeIfPresent(prompt, forKey: .prompt)
         try container.encodeIfPresent(brandKind, forKey: .brandKind)

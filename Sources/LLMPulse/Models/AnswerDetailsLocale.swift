@@ -11,15 +11,18 @@ public struct AnswerDetailsLocale: Sendable, Codable, Hashable {
 
     public var countryCode: String?
     public var languageCode: String?
+    public var location: TrackingLocation?
 
-    public init(countryCode: String? = nil, languageCode: String? = nil) {
+    public init(countryCode: String? = nil, languageCode: String? = nil, location: TrackingLocation? = nil) {
         self.countryCode = countryCode
         self.languageCode = languageCode
+        self.location = location
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case countryCode = "country_code"
         case languageCode = "language_code"
+        case location
     }
 
     // Encodable protocol methods
@@ -28,6 +31,7 @@ public struct AnswerDetailsLocale: Sendable, Codable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(countryCode, forKey: .countryCode)
         try container.encodeIfPresent(languageCode, forKey: .languageCode)
+        try container.encodeIfPresent(location, forKey: .location)
     }
 }
 

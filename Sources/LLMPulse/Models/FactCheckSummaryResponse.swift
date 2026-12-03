@@ -12,14 +12,15 @@ public struct FactCheckSummaryResponse: Sendable, Codable, Hashable {
     public var projectId: Int
     /** Fact Check is on for the project. When false every count is zero. */
     public var enabled: Bool
+    public var factSheet: FactCheckSheetRef?
     public var from: Date
     public var to: Date
     /** The AI model the counts are narrowed to, or null for all */
     public var model: String?
-    /** The read of the brand's site: idle before the first read, building while it runs, ready once read, failed when the last read failed; null while Fact Check is off */
+    /** The read of the brand's site: idle before the first read, building while it runs, ready once read, failed when the last read failed; null while Fact Check is off and for a fact sheet */
     public var factsStatus: String?
     public var factsRefreshedAt: Date?
-    /** When the first check finished. Null until then. */
+    /** When the first check against the website finished. Null until then, and for a fact sheet. */
     public var firstResultsAt: Date?
     public var firstCheck: FactCheckSummaryResponseFirstCheck?
     /** Answers checked in the window */
@@ -43,9 +44,10 @@ public struct FactCheckSummaryResponse: Sendable, Codable, Hashable {
     public var appUrl: String?
     public var requestId: String?
 
-    public init(projectId: Int, enabled: Bool, from: Date, to: Date, model: String? = nil, factsStatus: String? = nil, factsRefreshedAt: Date? = nil, firstResultsAt: Date? = nil, firstCheck: FactCheckSummaryResponseFirstCheck? = nil, answersChecked: Int, answersWithError: Int? = nil, accuracy: Double?, answersWaiting: Int? = nil, findingsVerifying: Int? = nil, findings: FactCheckSummaryResponseFindings, pagesStatingErrors: Int? = nil, granularity: String? = nil, accuracySeries: [FactCheckSeriesPoint], appUrl: String? = nil, requestId: String? = nil) {
+    public init(projectId: Int, enabled: Bool, factSheet: FactCheckSheetRef? = nil, from: Date, to: Date, model: String? = nil, factsStatus: String? = nil, factsRefreshedAt: Date? = nil, firstResultsAt: Date? = nil, firstCheck: FactCheckSummaryResponseFirstCheck? = nil, answersChecked: Int, answersWithError: Int? = nil, accuracy: Double?, answersWaiting: Int? = nil, findingsVerifying: Int? = nil, findings: FactCheckSummaryResponseFindings, pagesStatingErrors: Int? = nil, granularity: String? = nil, accuracySeries: [FactCheckSeriesPoint], appUrl: String? = nil, requestId: String? = nil) {
         self.projectId = projectId
         self.enabled = enabled
+        self.factSheet = factSheet
         self.from = from
         self.to = to
         self.model = model
@@ -69,6 +71,7 @@ public struct FactCheckSummaryResponse: Sendable, Codable, Hashable {
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case projectId = "project_id"
         case enabled
+        case factSheet = "fact_sheet"
         case from
         case to
         case model
@@ -95,6 +98,7 @@ public struct FactCheckSummaryResponse: Sendable, Codable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(projectId, forKey: .projectId)
         try container.encode(enabled, forKey: .enabled)
+        try container.encodeIfPresent(factSheet, forKey: .factSheet)
         try container.encode(from, forKey: .from)
         try container.encode(to, forKey: .to)
         try container.encodeIfPresent(model, forKey: .model)

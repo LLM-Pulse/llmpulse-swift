@@ -7,7 +7,7 @@
 
 import Foundation
 
-/** Answers checked so far out of every answer queued, project-wide */
+/** Answers checked so far out of every answer queued, project-wide (the fact sheet&#39;s alone with fact_sheet_id) */
 public struct FactCheckSummaryResponseFirstCheck: Sendable, Codable, Hashable {
 
     public var checked: Int?

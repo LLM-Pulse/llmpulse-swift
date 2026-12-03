@@ -15,13 +15,16 @@ public struct PromptsImportRequestRowsInner: Sendable, Codable, Hashable {
     public var countryCode: String?
     /** ISO language code or language name (default the project language) */
     public var languageCode: String?
+    /** Optional saved tracking location ID in this project (must match the row's country_code). Currently rolling out; accounts outside the rollout receive 403 ERR_INTEGRATION_UNAVAILABLE. */
+    public var locationId: Int?
     /** Tag names for this prompt, created when missing */
     public var tags: [String]?
 
-    public init(prompt: String, countryCode: String? = nil, languageCode: String? = nil, tags: [String]? = nil) {
+    public init(prompt: String, countryCode: String? = nil, languageCode: String? = nil, locationId: Int? = nil, tags: [String]? = nil) {
         self.prompt = prompt
         self.countryCode = countryCode
         self.languageCode = languageCode
+        self.locationId = locationId
         self.tags = tags
     }
 
@@ -29,6 +32,7 @@ public struct PromptsImportRequestRowsInner: Sendable, Codable, Hashable {
         case prompt
         case countryCode = "country_code"
         case languageCode = "language_code"
+        case locationId = "location_id"
         case tags
     }
 
@@ -39,6 +43,7 @@ public struct PromptsImportRequestRowsInner: Sendable, Codable, Hashable {
         try container.encode(prompt, forKey: .prompt)
         try container.encodeIfPresent(countryCode, forKey: .countryCode)
         try container.encodeIfPresent(languageCode, forKey: .languageCode)
+        try container.encodeIfPresent(locationId, forKey: .locationId)
         try container.encodeIfPresent(tags, forKey: .tags)
     }
 }

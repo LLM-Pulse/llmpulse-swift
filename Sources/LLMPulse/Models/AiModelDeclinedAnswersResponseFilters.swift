@@ -13,6 +13,8 @@ public struct AiModelDeclinedAnswersResponseFilters: Sendable, Codable, Hashable
     public var model: String?
     /** Comma-separated country codes */
     public var countryCode: String?
+    /** Comma-separated location ids or none */
+    public var locationId: String?
     /** Comma-separated language codes */
     public var languageCode: String?
     /** Comma-separated collection ids */
@@ -21,9 +23,10 @@ public struct AiModelDeclinedAnswersResponseFilters: Sendable, Codable, Hashable
     public var promptType: String?
     public var brandKind: String?
 
-    public init(model: String? = nil, countryCode: String? = nil, languageCode: String? = nil, collectionId: String? = nil, promptType: String? = nil, brandKind: String? = nil) {
+    public init(model: String? = nil, countryCode: String? = nil, locationId: String? = nil, languageCode: String? = nil, collectionId: String? = nil, promptType: String? = nil, brandKind: String? = nil) {
         self.model = model
         self.countryCode = countryCode
+        self.locationId = locationId
         self.languageCode = languageCode
         self.collectionId = collectionId
         self.promptType = promptType
@@ -33,6 +36,7 @@ public struct AiModelDeclinedAnswersResponseFilters: Sendable, Codable, Hashable
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case model
         case countryCode = "country_code"
+        case locationId = "location_id"
         case languageCode = "language_code"
         case collectionId = "collection_id"
         case promptType = "prompt_type"
@@ -45,6 +49,7 @@ public struct AiModelDeclinedAnswersResponseFilters: Sendable, Codable, Hashable
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(model, forKey: .model)
         try container.encodeIfPresent(countryCode, forKey: .countryCode)
+        try container.encodeIfPresent(locationId, forKey: .locationId)
         try container.encodeIfPresent(languageCode, forKey: .languageCode)
         try container.encodeIfPresent(collectionId, forKey: .collectionId)
         try container.encodeIfPresent(promptType, forKey: .promptType)

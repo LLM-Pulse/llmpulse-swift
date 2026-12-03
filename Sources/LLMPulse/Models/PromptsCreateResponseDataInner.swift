@@ -15,17 +15,20 @@ public struct PromptsCreateResponseDataInner: Sendable, Codable, Hashable {
     }
     public var id: Int?
     public var rawInput: String?
+    public var locationId: Int?
     public var status: Status?
 
-    public init(id: Int? = nil, rawInput: String? = nil, status: Status? = nil) {
+    public init(id: Int? = nil, rawInput: String? = nil, locationId: Int? = nil, status: Status? = nil) {
         self.id = id
         self.rawInput = rawInput
+        self.locationId = locationId
         self.status = status
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case id
         case rawInput = "raw_input"
+        case locationId = "location_id"
         case status
     }
 
@@ -35,6 +38,7 @@ public struct PromptsCreateResponseDataInner: Sendable, Codable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(id, forKey: .id)
         try container.encodeIfPresent(rawInput, forKey: .rawInput)
+        try container.encodeIfPresent(locationId, forKey: .locationId)
         try container.encodeIfPresent(status, forKey: .status)
     }
 }

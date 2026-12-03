@@ -20,6 +20,7 @@ public struct CitationIntelligenceFiltersEcho: Sendable, Codable, Hashable {
     public var prompt: Int?
     public var brandKind: String?
     public var countryCode: String?
+    public var locationId: String?
     public var languageCode: String?
     /** As given */
     public var from: String?
@@ -32,7 +33,7 @@ public struct CitationIntelligenceFiltersEcho: Sendable, Codable, Hashable {
     public var sentiment: String?
     public var contentGap: String?
 
-    public init(model: String? = nil, collectionId: String? = nil, collectionIds: [Int]? = nil, domains: [String]? = nil, prompt: Int? = nil, brandKind: String? = nil, countryCode: String? = nil, languageCode: String? = nil, from: String? = nil, to: String? = nil, key: String? = nil, query: String? = nil, sourceType: String? = nil, sentiment: String? = nil, contentGap: String? = nil) {
+    public init(model: String? = nil, collectionId: String? = nil, collectionIds: [Int]? = nil, domains: [String]? = nil, prompt: Int? = nil, brandKind: String? = nil, countryCode: String? = nil, locationId: String? = nil, languageCode: String? = nil, from: String? = nil, to: String? = nil, key: String? = nil, query: String? = nil, sourceType: String? = nil, sentiment: String? = nil, contentGap: String? = nil) {
         self.model = model
         self.collectionId = collectionId
         self.collectionIds = collectionIds
@@ -40,6 +41,7 @@ public struct CitationIntelligenceFiltersEcho: Sendable, Codable, Hashable {
         self.prompt = prompt
         self.brandKind = brandKind
         self.countryCode = countryCode
+        self.locationId = locationId
         self.languageCode = languageCode
         self.from = from
         self.to = to
@@ -58,6 +60,7 @@ public struct CitationIntelligenceFiltersEcho: Sendable, Codable, Hashable {
         case prompt
         case brandKind = "brand_kind"
         case countryCode = "country_code"
+        case locationId = "location_id"
         case languageCode = "language_code"
         case from
         case to
@@ -79,6 +82,7 @@ public struct CitationIntelligenceFiltersEcho: Sendable, Codable, Hashable {
         try container.encodeIfPresent(prompt, forKey: .prompt)
         try container.encodeIfPresent(brandKind, forKey: .brandKind)
         try container.encodeIfPresent(countryCode, forKey: .countryCode)
+        try container.encodeIfPresent(locationId, forKey: .locationId)
         try container.encodeIfPresent(languageCode, forKey: .languageCode)
         try container.encodeIfPresent(from, forKey: .from)
         try container.encodeIfPresent(to, forKey: .to)

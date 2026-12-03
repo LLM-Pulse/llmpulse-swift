@@ -6,6 +6,9 @@ Name | Type | Description | Notes
 **id** | **Int** |  | 
 **promptId** | **Int** |  | 
 **promptText** | **String** |  | 
+**locationId** | **Int** | Saved tracking location ID of this answer&#39;s prompt, or null for country-level prompts | [optional] 
+**locationLabel** | **String** | Saved tracking location label of this answer&#39;s prompt, or null for country-level prompts | [optional] 
+**locationKind** | **String** | Saved tracking location kind (city, neighborhood or point), or null for country-level prompts | [optional] 
 **model** | **String** |  | 
 **executedAt** | **Date** |  | 
 **durationMs** | **Double** | Milliseconds our pipeline spent processing the collected answer, rounded to one decimal place | 

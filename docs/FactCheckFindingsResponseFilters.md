@@ -3,6 +3,7 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**factSheetId** | **Int** |  | [optional] 
 **status** | **String** |  | [optional] 
 **model** | **String** |  | [optional] 
 **fixed** | **Bool** |  | [optional] 

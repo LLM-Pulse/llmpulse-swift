@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **status** | **String** |  | 
 **fixedAt** | **Date** | When someone marked the source of the error fixed | [optional] 
 **projectId** | **Int** |  | 
+**factSheet** | [**FactCheckSheetRef**](FactCheckSheetRef.md) |  | [optional] 
 **from** | **Date** |  | [optional] 
 **to** | **Date** |  | [optional] 
 **explanation** | **String** | Why the claim is wrong | [optional] 

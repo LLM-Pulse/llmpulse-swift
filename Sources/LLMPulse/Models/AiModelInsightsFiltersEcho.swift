@@ -16,6 +16,8 @@ public struct AiModelInsightsFiltersEcho: Sendable, Codable, Hashable {
     public var granularity: String?
     /** Comma-separated country codes */
     public var countryCode: String?
+    /** Comma-separated location ids or none */
+    public var locationId: String?
     /** Comma-separated language codes */
     public var languageCode: String?
     /** Comma-separated collection ids */
@@ -26,11 +28,12 @@ public struct AiModelInsightsFiltersEcho: Sendable, Codable, Hashable {
     /** Competitor ids from the competitors parameter; empty when it was not given */
     public var competitors: [Int]?
 
-    public init(from: Date? = nil, to: Date? = nil, granularity: String? = nil, countryCode: String? = nil, languageCode: String? = nil, collectionId: String? = nil, promptType: String? = nil, brandKind: String? = nil, competitors: [Int]? = nil) {
+    public init(from: Date? = nil, to: Date? = nil, granularity: String? = nil, countryCode: String? = nil, locationId: String? = nil, languageCode: String? = nil, collectionId: String? = nil, promptType: String? = nil, brandKind: String? = nil, competitors: [Int]? = nil) {
         self.from = from
         self.to = to
         self.granularity = granularity
         self.countryCode = countryCode
+        self.locationId = locationId
         self.languageCode = languageCode
         self.collectionId = collectionId
         self.promptType = promptType
@@ -43,6 +46,7 @@ public struct AiModelInsightsFiltersEcho: Sendable, Codable, Hashable {
         case to
         case granularity
         case countryCode = "country_code"
+        case locationId = "location_id"
         case languageCode = "language_code"
         case collectionId = "collection_id"
         case promptType = "prompt_type"
@@ -58,6 +62,7 @@ public struct AiModelInsightsFiltersEcho: Sendable, Codable, Hashable {
         try container.encodeIfPresent(to, forKey: .to)
         try container.encodeIfPresent(granularity, forKey: .granularity)
         try container.encodeIfPresent(countryCode, forKey: .countryCode)
+        try container.encodeIfPresent(locationId, forKey: .locationId)
         try container.encodeIfPresent(languageCode, forKey: .languageCode)
         try container.encodeIfPresent(collectionId, forKey: .collectionId)
         try container.encodeIfPresent(promptType, forKey: .promptType)

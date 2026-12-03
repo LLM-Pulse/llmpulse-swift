@@ -37,6 +37,12 @@ public struct AnswerRecord: Sendable, Codable, Hashable {
     public var id: Int
     public var promptId: Int
     public var promptText: String
+    /** Saved tracking location ID of this answer's prompt, or null for country-level prompts */
+    public var locationId: Int?
+    /** Saved tracking location label of this answer's prompt, or null for country-level prompts */
+    public var locationLabel: String?
+    /** Saved tracking location kind (city, neighborhood or point), or null for country-level prompts */
+    public var locationKind: String?
     public var model: Model
     public var executedAt: Date?
     /** Milliseconds our pipeline spent processing the collected answer, rounded to one decimal place */
@@ -60,10 +66,13 @@ public struct AnswerRecord: Sendable, Codable, Hashable {
     /** Matches of query in the answer (with query) */
     public var matchCount: Int?
 
-    public init(id: Int, promptId: Int, promptText: String, model: Model, executedAt: Date?, durationMs: Double?, noResult: Bool, noResultReason: NoResultReason? = nil, mentionsCount: Int, citationsCount: Int, appUrl: String, response: String? = nil, responseTruncated: Bool? = nil, snippet: String? = nil, matchCount: Int? = nil) {
+    public init(id: Int, promptId: Int, promptText: String, locationId: Int? = nil, locationLabel: String? = nil, locationKind: String? = nil, model: Model, executedAt: Date?, durationMs: Double?, noResult: Bool, noResultReason: NoResultReason? = nil, mentionsCount: Int, citationsCount: Int, appUrl: String, response: String? = nil, responseTruncated: Bool? = nil, snippet: String? = nil, matchCount: Int? = nil) {
         self.id = id
         self.promptId = promptId
         self.promptText = promptText
+        self.locationId = locationId
+        self.locationLabel = locationLabel
+        self.locationKind = locationKind
         self.model = model
         self.executedAt = executedAt
         self.durationMs = durationMs
@@ -82,6 +91,9 @@ public struct AnswerRecord: Sendable, Codable, Hashable {
         case id
         case promptId = "prompt_id"
         case promptText = "prompt_text"
+        case locationId = "location_id"
+        case locationLabel = "location_label"
+        case locationKind = "location_kind"
         case model
         case executedAt = "executed_at"
         case durationMs = "duration_ms"
@@ -103,6 +115,9 @@ public struct AnswerRecord: Sendable, Codable, Hashable {
         try container.encode(id, forKey: .id)
         try container.encode(promptId, forKey: .promptId)
         try container.encode(promptText, forKey: .promptText)
+        try container.encodeIfPresent(locationId, forKey: .locationId)
+        try container.encodeIfPresent(locationLabel, forKey: .locationLabel)
+        try container.encodeIfPresent(locationKind, forKey: .locationKind)
         try container.encode(model, forKey: .model)
         try container.encode(executedAt, forKey: .executedAt)
         try container.encode(durationMs, forKey: .durationMs)

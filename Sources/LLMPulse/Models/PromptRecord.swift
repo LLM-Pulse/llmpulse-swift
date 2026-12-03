@@ -18,20 +18,27 @@ public struct PromptRecord: Sendable, Codable, Hashable {
     public var tags: [TagRef]
     public var countryCode: String?
     public var languageCode: String?
+    public var location: TrackingLocation?
+    /** Saved tracking location ID, or null for country-level prompts */
+    public var locationId: Int?
+    /** Saved tracking location label, or null for country-level prompts */
+    public var locationLabel: String?
+    /** Saved tracking location kind (city, neighborhood or point), or null for country-level prompts */
+    public var locationKind: String?
     /** Search intent: informational, navigational, commercial or transactional. Null until the prompt is classified */
     public var promptType: String?
     /** Brand focus: brand, brand_other or non_brand. Null until the prompt is classified */
     public var brandKind: String?
     /** Null until the prompt has run */
     public var lastExecutedAt: Date?
-    /** Whether scheduled runs include this prompt. False when its project is paused or beyond the plan's project limit, or when the prompt is beyond the plan's prompt limit (the oldest prompts up to the limit run) */
+    /** Whether scheduled runs include this prompt. False when its project is paused or beyond the plan's project limit, when the prompt is beyond the plan's prompt limit (the oldest prompts up to the limit run), or while a located prompt is waiting for location tracking rollout */
     public var tracked: Bool
-    /** Why tracked is false: pitch_project, paused, project_limit or prompt_limit. Null when tracked */
+    /** Why tracked is false: pitch_project, paused, project_limit, prompt_limit or location_pending. Null when tracked */
     public var untrackedReason: String?
     /** Opens this prompt in the app. The link names its project, so it opens there for any user with access to that project */
     public var appUrl: String
 
-    public init(id: Int, promptText: String, collectionId: Int?, collectionIds: [Int], tags: [TagRef], countryCode: String?, languageCode: String?, promptType: String?, brandKind: String?, lastExecutedAt: Date?, tracked: Bool, untrackedReason: String?, appUrl: String) {
+    public init(id: Int, promptText: String, collectionId: Int?, collectionIds: [Int], tags: [TagRef], countryCode: String?, languageCode: String?, location: TrackingLocation? = nil, locationId: Int? = nil, locationLabel: String? = nil, locationKind: String? = nil, promptType: String?, brandKind: String?, lastExecutedAt: Date?, tracked: Bool, untrackedReason: String?, appUrl: String) {
         self.id = id
         self.promptText = promptText
         self.collectionId = collectionId
@@ -39,6 +46,10 @@ public struct PromptRecord: Sendable, Codable, Hashable {
         self.tags = tags
         self.countryCode = countryCode
         self.languageCode = languageCode
+        self.location = location
+        self.locationId = locationId
+        self.locationLabel = locationLabel
+        self.locationKind = locationKind
         self.promptType = promptType
         self.brandKind = brandKind
         self.lastExecutedAt = lastExecutedAt
@@ -55,6 +66,10 @@ public struct PromptRecord: Sendable, Codable, Hashable {
         case tags
         case countryCode = "country_code"
         case languageCode = "language_code"
+        case location
+        case locationId = "location_id"
+        case locationLabel = "location_label"
+        case locationKind = "location_kind"
         case promptType = "prompt_type"
         case brandKind = "brand_kind"
         case lastExecutedAt = "last_executed_at"
@@ -74,6 +89,10 @@ public struct PromptRecord: Sendable, Codable, Hashable {
         try container.encode(tags, forKey: .tags)
         try container.encode(countryCode, forKey: .countryCode)
         try container.encode(languageCode, forKey: .languageCode)
+        try container.encodeIfPresent(location, forKey: .location)
+        try container.encodeIfPresent(locationId, forKey: .locationId)
+        try container.encodeIfPresent(locationLabel, forKey: .locationLabel)
+        try container.encodeIfPresent(locationKind, forKey: .locationKind)
         try container.encode(promptType, forKey: .promptType)
         try container.encode(brandKind, forKey: .brandKind)
         try container.encode(lastExecutedAt, forKey: .lastExecutedAt)

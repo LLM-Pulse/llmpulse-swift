@@ -27,6 +27,13 @@ public struct PromptSummaryRow: Sendable, Codable, Hashable {
     public var countryCode: String?
     /** Language of the prompt, as in /dimensions/prompts */
     public var languageCode: String?
+    public var location: TrackingLocation?
+    /** Saved tracking location ID, or null for country-level prompts */
+    public var locationId: Int?
+    /** Saved tracking location label, or null for country-level prompts */
+    public var locationLabel: String?
+    /** Saved tracking location kind (city, neighborhood or point), or null for country-level prompts */
+    public var locationKind: String?
     /** Search intent: informational, navigational, commercial or transactional. Null until the prompt is classified */
     public var promptType: String?
     /** Brand focus: brand, brand_other or non_brand. Null until the prompt is classified */
@@ -48,7 +55,7 @@ public struct PromptSummaryRow: Sendable, Codable, Hashable {
     /** Positive minus negative percentages (-100 to 100), neutral counted in the base; null when sentiment_responses is 0 */
     public var netSentiment: Double?
 
-    public init(promptId: Int? = nil, promptText: String? = nil, model: String? = nil, responses: Int? = nil, mentions: Int? = nil, citations: Int? = nil, visibility: Double? = nil, mentionRate: Double? = nil, citationRate: Double? = nil, avgMentionPosition: Double? = nil, avgPosition: Double? = nil, appUrl: String? = nil, countryCode: String? = nil, languageCode: String? = nil, promptType: String? = nil, brandKind: String? = nil, tags: [TagRef]? = nil, sentimentResponses: Int? = nil, sentimentVeryPositive: Double? = nil, sentimentPositive: Double? = nil, sentimentNeutral: Double? = nil, sentimentNegative: Double? = nil, sentimentVeryNegative: Double? = nil, netSentiment: Double? = nil) {
+    public init(promptId: Int? = nil, promptText: String? = nil, model: String? = nil, responses: Int? = nil, mentions: Int? = nil, citations: Int? = nil, visibility: Double? = nil, mentionRate: Double? = nil, citationRate: Double? = nil, avgMentionPosition: Double? = nil, avgPosition: Double? = nil, appUrl: String? = nil, countryCode: String? = nil, languageCode: String? = nil, location: TrackingLocation? = nil, locationId: Int? = nil, locationLabel: String? = nil, locationKind: String? = nil, promptType: String? = nil, brandKind: String? = nil, tags: [TagRef]? = nil, sentimentResponses: Int? = nil, sentimentVeryPositive: Double? = nil, sentimentPositive: Double? = nil, sentimentNeutral: Double? = nil, sentimentNegative: Double? = nil, sentimentVeryNegative: Double? = nil, netSentiment: Double? = nil) {
         self.promptId = promptId
         self.promptText = promptText
         self.model = model
@@ -63,6 +70,10 @@ public struct PromptSummaryRow: Sendable, Codable, Hashable {
         self.appUrl = appUrl
         self.countryCode = countryCode
         self.languageCode = languageCode
+        self.location = location
+        self.locationId = locationId
+        self.locationLabel = locationLabel
+        self.locationKind = locationKind
         self.promptType = promptType
         self.brandKind = brandKind
         self.tags = tags
@@ -90,6 +101,10 @@ public struct PromptSummaryRow: Sendable, Codable, Hashable {
         case appUrl = "app_url"
         case countryCode = "country_code"
         case languageCode = "language_code"
+        case location
+        case locationId = "location_id"
+        case locationLabel = "location_label"
+        case locationKind = "location_kind"
         case promptType = "prompt_type"
         case brandKind = "brand_kind"
         case tags
@@ -120,6 +135,10 @@ public struct PromptSummaryRow: Sendable, Codable, Hashable {
         try container.encodeIfPresent(appUrl, forKey: .appUrl)
         try container.encodeIfPresent(countryCode, forKey: .countryCode)
         try container.encodeIfPresent(languageCode, forKey: .languageCode)
+        try container.encodeIfPresent(location, forKey: .location)
+        try container.encodeIfPresent(locationId, forKey: .locationId)
+        try container.encodeIfPresent(locationLabel, forKey: .locationLabel)
+        try container.encodeIfPresent(locationKind, forKey: .locationKind)
         try container.encodeIfPresent(promptType, forKey: .promptType)
         try container.encodeIfPresent(brandKind, forKey: .brandKind)
         try container.encodeIfPresent(tags, forKey: .tags)

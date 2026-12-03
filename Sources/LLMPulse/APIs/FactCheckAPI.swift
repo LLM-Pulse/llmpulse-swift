@@ -27,7 +27,7 @@ open class FactCheckAPI {
     /**
      Get a Fact Check finding (Scale plan or above)
      - GET /fact_check/findings/{id}
-     - One finding from GET /fact_check/findings: title (what AI answers say), truth, explanation (why it is wrong) with the evidence quote and URL from the brand's site, the fact it contradicts, answers in the window that repeat it and their share of the answers checked, answers per AI model and the five latest example answers (claim, quote, prompt, model, app_url), all time. pages lists the cited pages that state the error, each with its verdict, quote, ownership (owned, competitor or third_party) and action (update_page, request_correction or publish_correction); pages_checked is false while they are still being read. series is the share per tracking period over the window, and fix_impact, once the finding is marked fixed, compares how often answers repeated it in the 30 days before the fix and since (share null when no answer was checked in that span). series is empty and fix_impact null for a not_error finding. An id the project does not show, or any id while Fact Check is off, returns 404 ERR_NOT_FOUND. Requires the Scale plan or above.
+     - One finding from GET /fact_check/findings: title (what AI answers say), truth, explanation (why it is wrong) with the evidence quote and URL from the brand's site, the fact it contradicts, answers in the window that repeat it and their share of the answers checked, answers per AI model and the five latest example answers (claim, quote, prompt, model, app_url), all time. pages lists the cited pages that state the error, each with its verdict, quote, ownership (owned, competitor or third_party) and action (update_page, request_correction or publish_correction); pages_checked is false while they are still being read. series is the share per tracking period over the window, and fix_impact, once the finding is marked fixed, compares how often answers repeated it in the 30 days before the fix and since (share null when no answer was checked in that span). series is empty and fix_impact null for a not_error finding. A fact sheet's finding is read with that sheet's results, and fact_sheet names the sheet (null for a finding of the checks against the website). An id the project does not show, or any id while Fact Check is off, returns 404 ERR_NOT_FOUND. Requires the Scale plan or above.
      - Bearer Token:
        - type: http
        - name: BearerAuth
@@ -95,6 +95,7 @@ open class FactCheckAPI {
      Fact Check summary (Scale plan or above)
      
      - parameter projectId: (query) Project ID 
+     - parameter factSheetId: (query) A fact sheet id from GET /fact_check/sheets. Reads that fact sheet&#39;s results or facts instead of the checks against the brand&#39;s website. An id the project does not have returns 404 ERR_NOT_FOUND. (optional)
      - parameter range: (query) Number of days to look back, today included (alternative to from/to, which win when both are given). At most 1500. A value that is not a plain positive number returns 422 ERR_INVALID_PARAM even beside from/to. (optional)
      - parameter from: (query) Start date (YYYY-MM-DD). Without from and to, the window is the last 30 days, today included; with only to, from is 30 days before today. (optional)
      - parameter to: (query) End date (YYYY-MM-DD), inclusive. Defaults to today. (optional)
@@ -102,18 +103,19 @@ open class FactCheckAPI {
      - parameter apiConfiguration: The configuration for the http request.
      - returns: FactCheckSummaryResponse
      */
-    open class func getFactCheckSummary(projectId: Int, range: Int? = nil, from: Date? = nil, to: Date? = nil, model: Model_getFactCheckSummary? = nil, apiConfiguration: LLMPulseAPIConfiguration = LLMPulseAPIConfiguration.shared) async throws(ErrorResponse) -> FactCheckSummaryResponse {
-        return try await getFactCheckSummaryWithRequestBuilder(projectId: projectId, range: range, from: from, to: to, model: model, apiConfiguration: apiConfiguration).execute().body
+    open class func getFactCheckSummary(projectId: Int, factSheetId: Int? = nil, range: Int? = nil, from: Date? = nil, to: Date? = nil, model: Model_getFactCheckSummary? = nil, apiConfiguration: LLMPulseAPIConfiguration = LLMPulseAPIConfiguration.shared) async throws(ErrorResponse) -> FactCheckSummaryResponse {
+        return try await getFactCheckSummaryWithRequestBuilder(projectId: projectId, factSheetId: factSheetId, range: range, from: from, to: to, model: model, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
      Fact Check summary (Scale plan or above)
      - GET /fact_check/summary
-     - Whether Fact Check is on for the project and, over the window, the accuracy: the percentage of checked AI answers that hold no confirmed error about the brand (null until an answer was checked), with answers_checked and answers_with_error, and the accuracy per tracking period (accuracy_series, granularity day, week or month from the account tracking cadence). findings counts the findings with answers in the window by status: confirmed errors, partly_true claims (true only for some plans or cases, counted against nothing) and not_error (reviewed as correct); pages_stating_errors counts the cited pages that state a confirmed error. Fact Check reads facts from the brand's own website and checks AI answers against them; a second pass against the live site confirms each error before it counts. first_results_at is null until the first check finished, and first_check counts its progress; answers_waiting and findings_verifying count the work still queued. Those three cover the whole project, whatever the window or model; model narrows every other count to one AI model. With enabled false (Fact Check is off for the project) every count is zero and accuracy null. Requires the Scale plan or above: otherwise ERR_PLAN_REQUIRED. Not available on a white-label portal domain (ERR_INTEGRATION_UNAVAILABLE).
+     - Whether Fact Check is on for the project and, over the window, the accuracy: the percentage of checked AI answers that hold no confirmed error about the brand (null until an answer was checked), with answers_checked and answers_with_error, and the accuracy per tracking period (accuracy_series, granularity day, week or month from the account tracking cadence). findings counts the findings with answers in the window by status: confirmed errors, partly_true claims (true only for some plans or cases, counted against nothing) and not_error (reviewed as correct); pages_stating_errors counts the cited pages that state a confirmed error. Fact Check reads facts from the brand's own website and checks AI answers against them; a second pass against the live site confirms each error before it counts. first_results_at is null until the first check finished, and first_check counts its progress; answers_waiting and findings_verifying count the work still queued. Those three cover the fact sheet named by fact_sheet_id, or the checks against the website without it, whatever the window or model; model narrows every other count to one AI model. With enabled false (Fact Check is off for the project) every count is zero and accuracy null. fact_sheet_id reads one fact sheet (GET /fact_check/sheets) instead of the checks against the website: every count is that sheet's, fact_sheet names it, and facts_status, facts_refreshed_at and first_results_at, which describe the website, are null. Requires the Scale plan or above: otherwise ERR_PLAN_REQUIRED. Not available on a white-label portal domain (ERR_INTEGRATION_UNAVAILABLE).
      - Bearer Token:
        - type: http
        - name: BearerAuth
      - parameter projectId: (query) Project ID 
+     - parameter factSheetId: (query) A fact sheet id from GET /fact_check/sheets. Reads that fact sheet&#39;s results or facts instead of the checks against the brand&#39;s website. An id the project does not have returns 404 ERR_NOT_FOUND. (optional)
      - parameter range: (query) Number of days to look back, today included (alternative to from/to, which win when both are given). At most 1500. A value that is not a plain positive number returns 422 ERR_INVALID_PARAM even beside from/to. (optional)
      - parameter from: (query) Start date (YYYY-MM-DD). Without from and to, the window is the last 30 days, today included; with only to, from is 30 days before today. (optional)
      - parameter to: (query) End date (YYYY-MM-DD), inclusive. Defaults to today. (optional)
@@ -121,7 +123,7 @@ open class FactCheckAPI {
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<FactCheckSummaryResponse> 
      */
-    open class func getFactCheckSummaryWithRequestBuilder(projectId: Int, range: Int? = nil, from: Date? = nil, to: Date? = nil, model: Model_getFactCheckSummary? = nil, apiConfiguration: LLMPulseAPIConfiguration = LLMPulseAPIConfiguration.shared) -> RequestBuilder<FactCheckSummaryResponse> {
+    open class func getFactCheckSummaryWithRequestBuilder(projectId: Int, factSheetId: Int? = nil, range: Int? = nil, from: Date? = nil, to: Date? = nil, model: Model_getFactCheckSummary? = nil, apiConfiguration: LLMPulseAPIConfiguration = LLMPulseAPIConfiguration.shared) -> RequestBuilder<FactCheckSummaryResponse> {
         let localVariablePath = "/fact_check/summary"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters: [String: any Sendable]? = nil
@@ -129,6 +131,7 @@ open class FactCheckAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         let localVariableQueryItems: [String: (wrappedValue: (any Sendable)?, isExplode: Bool)] = [
             "project_id": (wrappedValue: projectId.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "fact_sheet_id": (wrappedValue: factSheetId?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "range": (wrappedValue: range?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "from": (wrappedValue: from?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "to": (wrappedValue: to?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
@@ -168,29 +171,31 @@ open class FactCheckAPI {
      List Fact Check facts (Scale plan or above)
      
      - parameter projectId: (query) Project ID 
+     - parameter factSheetId: (query) A fact sheet id from GET /fact_check/sheets. Reads that fact sheet&#39;s results or facts instead of the checks against the brand&#39;s website. An id the project does not have returns 404 ERR_NOT_FOUND. (optional)
      - parameter status: (query) active (in use), conflict (waiting for the team to pick a side) or off (turned off). Omit for all three. (optional)
      - parameter output: (query) Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: FactCheckFactsResponse
      */
-    open class func listFactCheckFacts(projectId: Int, status: Status_listFactCheckFacts? = nil, output: Output_listFactCheckFacts? = nil, apiConfiguration: LLMPulseAPIConfiguration = LLMPulseAPIConfiguration.shared) async throws(ErrorResponse) -> FactCheckFactsResponse {
-        return try await listFactCheckFactsWithRequestBuilder(projectId: projectId, status: status, output: output, apiConfiguration: apiConfiguration).execute().body
+    open class func listFactCheckFacts(projectId: Int, factSheetId: Int? = nil, status: Status_listFactCheckFacts? = nil, output: Output_listFactCheckFacts? = nil, apiConfiguration: LLMPulseAPIConfiguration = LLMPulseAPIConfiguration.shared) async throws(ErrorResponse) -> FactCheckFactsResponse {
+        return try await listFactCheckFactsWithRequestBuilder(projectId: projectId, factSheetId: factSheetId, status: status, output: output, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
      List Fact Check facts (Scale plan or above)
      - GET /fact_check/facts
-     - The facts Fact Check checks AI answers against: statements about the brand read from its own website, or set by the brand's team (team true; origin customer_edit when reworded, with the site's wording in original_statement, manual when added by hand, customer_choice when the team picked a side), each with its topic, source_url and observed_on. status active facts are in use; conflict facts are what the site says against itself or against the team's fact, grouped by conflict_key, waiting for the team to pick the true one in the app; off facts were turned off by the team and are never used until turned back on. Omit status for all three. facts_status says whether the site is being read (building), was read (ready) or the last read failed, and facts_refreshed_at when it was last read; at most max_facts facts are active. Empty, with enabled false, when Fact Check is off for the project. Requires the Scale plan or above.
+     - The facts Fact Check checks AI answers against: statements about the brand read from its own website, or set by the brand's team (team true; origin customer_edit when reworded, with the site's wording in original_statement, manual when added by hand, customer_choice when the team picked a side), each with its topic, source_url and observed_on. status active facts are in use; conflict facts are what the site says against itself or against the team's fact, grouped by conflict_key, waiting for the team to pick the true one in the app; off facts were turned off by the team and are never used until turned back on. Omit status for all three. facts_status says whether the site is being read (building), was read (ready) or the last read failed, and facts_refreshed_at when it was last read; at most max_facts facts are active. fact_sheet_id lists one fact sheet's facts instead (GET /fact_check/sheets), each with its period when it has one; facts_status and facts_refreshed_at are null then. Empty, with enabled false, when Fact Check is off for the project. Requires the Scale plan or above.
      - Bearer Token:
        - type: http
        - name: BearerAuth
      - parameter projectId: (query) Project ID 
+     - parameter factSheetId: (query) A fact sheet id from GET /fact_check/sheets. Reads that fact sheet&#39;s results or facts instead of the checks against the brand&#39;s website. An id the project does not have returns 404 ERR_NOT_FOUND. (optional)
      - parameter status: (query) active (in use), conflict (waiting for the team to pick a side) or off (turned off). Omit for all three. (optional)
      - parameter output: (query) Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<FactCheckFactsResponse> 
      */
-    open class func listFactCheckFactsWithRequestBuilder(projectId: Int, status: Status_listFactCheckFacts? = nil, output: Output_listFactCheckFacts? = nil, apiConfiguration: LLMPulseAPIConfiguration = LLMPulseAPIConfiguration.shared) -> RequestBuilder<FactCheckFactsResponse> {
+    open class func listFactCheckFactsWithRequestBuilder(projectId: Int, factSheetId: Int? = nil, status: Status_listFactCheckFacts? = nil, output: Output_listFactCheckFacts? = nil, apiConfiguration: LLMPulseAPIConfiguration = LLMPulseAPIConfiguration.shared) -> RequestBuilder<FactCheckFactsResponse> {
         let localVariablePath = "/fact_check/facts"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters: [String: any Sendable]? = nil
@@ -198,6 +203,7 @@ open class FactCheckAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         let localVariableQueryItems: [String: (wrappedValue: (any Sendable)?, isExplode: Bool)] = [
             "project_id": (wrappedValue: projectId.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "fact_sheet_id": (wrappedValue: factSheetId?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "status": (wrappedValue: status?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "output": (wrappedValue: output?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
         ]
@@ -259,6 +265,7 @@ open class FactCheckAPI {
      List Fact Check findings (Scale plan or above)
      
      - parameter projectId: (query) Project ID 
+     - parameter factSheetId: (query) A fact sheet id from GET /fact_check/sheets. Reads that fact sheet&#39;s results or facts instead of the checks against the brand&#39;s website. An id the project does not have returns 404 ERR_NOT_FOUND. (optional)
      - parameter range: (query) Number of days to look back, today included (alternative to from/to, which win when both are given). At most 1500. A value that is not a plain positive number returns 422 ERR_INVALID_PARAM even beside from/to. (optional)
      - parameter from: (query) Start date (YYYY-MM-DD). Without from and to, the window is the last 30 days, today included; with only to, from is 30 days before today. (optional)
      - parameter to: (query) End date (YYYY-MM-DD), inclusive. Defaults to today. (optional)
@@ -271,18 +278,19 @@ open class FactCheckAPI {
      - parameter apiConfiguration: The configuration for the http request.
      - returns: FactCheckFindingsResponse
      */
-    open class func listFactCheckFindings(projectId: Int, range: Int? = nil, from: Date? = nil, to: Date? = nil, status: Status_listFactCheckFindings? = nil, model: Model_listFactCheckFindings? = nil, fixed: Bool? = nil, page: Int? = nil, perPage: Int? = nil, output: Output_listFactCheckFindings? = nil, apiConfiguration: LLMPulseAPIConfiguration = LLMPulseAPIConfiguration.shared) async throws(ErrorResponse) -> FactCheckFindingsResponse {
-        return try await listFactCheckFindingsWithRequestBuilder(projectId: projectId, range: range, from: from, to: to, status: status, model: model, fixed: fixed, page: page, perPage: perPage, output: output, apiConfiguration: apiConfiguration).execute().body
+    open class func listFactCheckFindings(projectId: Int, factSheetId: Int? = nil, range: Int? = nil, from: Date? = nil, to: Date? = nil, status: Status_listFactCheckFindings? = nil, model: Model_listFactCheckFindings? = nil, fixed: Bool? = nil, page: Int? = nil, perPage: Int? = nil, output: Output_listFactCheckFindings? = nil, apiConfiguration: LLMPulseAPIConfiguration = LLMPulseAPIConfiguration.shared) async throws(ErrorResponse) -> FactCheckFindingsResponse {
+        return try await listFactCheckFindingsWithRequestBuilder(projectId: projectId, factSheetId: factSheetId, range: range, from: from, to: to, status: status, model: model, fixed: fixed, page: page, perPage: perPage, output: output, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
      List Fact Check findings (Scale plan or above)
      - GET /fact_check/findings
-     - The findings with answers in the window: wrong statements AI answers make about the brand, each grouping every answer that repeats it. Each row carries the title (what the answers say), the truth (from the brand's facts), topic, severity (high for pricing, plans and policies, medium for product and coverage, low otherwise), answers in the window, share (percentage of the answers checked in the window that repeat it), last_seen_at, fixed_at (when someone marked its source fixed in the app), own_site (a page of the brand's own site states it, so the fix is on that site), fact_id and app_url. status confirmed (default) lists the errors a second pass against the live site confirmed; partly_true lists claims true only for some plans or cases; not_error lists the ones reviewed as correct. The most serious come first, then the most repeated. fixed=true or false keeps only the findings marked fixed or not; model keeps only the answers of one AI model, for answers and share alike. A finding whose fact the brand's team turned off is left out. Empty, with enabled false, when Fact Check is off for the project. Requires the Scale plan or above.
+     - The findings with answers in the window: wrong statements AI answers make about the brand, each grouping every answer that repeats it. Each row carries the title (what the answers say), the truth (from the brand's facts), topic, severity (high for pricing, plans and policies, medium for product and coverage, low otherwise), answers in the window, share (percentage of the answers checked in the window that repeat it), last_seen_at, fixed_at (when someone marked its source fixed in the app), own_site (a page of the brand's own site states it, so the fix is on that site), fact_id and app_url. status confirmed (default) lists the errors a second pass against the live site confirmed; partly_true lists claims true only for some plans or cases; not_error lists the ones reviewed as correct. The most serious come first, then the most repeated. fixed=true or false keeps only the findings marked fixed or not; model keeps only the answers of one AI model, for answers and share alike. A finding whose fact the brand's team turned off is left out. fact_sheet_id lists one fact sheet's findings (GET /fact_check/sheets) instead of the checks against the website; a fact sheet's findings are always high severity. Empty, with enabled false, when Fact Check is off for the project. Requires the Scale plan or above.
      - Bearer Token:
        - type: http
        - name: BearerAuth
      - parameter projectId: (query) Project ID 
+     - parameter factSheetId: (query) A fact sheet id from GET /fact_check/sheets. Reads that fact sheet&#39;s results or facts instead of the checks against the brand&#39;s website. An id the project does not have returns 404 ERR_NOT_FOUND. (optional)
      - parameter range: (query) Number of days to look back, today included (alternative to from/to, which win when both are given). At most 1500. A value that is not a plain positive number returns 422 ERR_INVALID_PARAM even beside from/to. (optional)
      - parameter from: (query) Start date (YYYY-MM-DD). Without from and to, the window is the last 30 days, today included; with only to, from is 30 days before today. (optional)
      - parameter to: (query) End date (YYYY-MM-DD), inclusive. Defaults to today. (optional)
@@ -295,7 +303,7 @@ open class FactCheckAPI {
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<FactCheckFindingsResponse> 
      */
-    open class func listFactCheckFindingsWithRequestBuilder(projectId: Int, range: Int? = nil, from: Date? = nil, to: Date? = nil, status: Status_listFactCheckFindings? = nil, model: Model_listFactCheckFindings? = nil, fixed: Bool? = nil, page: Int? = nil, perPage: Int? = nil, output: Output_listFactCheckFindings? = nil, apiConfiguration: LLMPulseAPIConfiguration = LLMPulseAPIConfiguration.shared) -> RequestBuilder<FactCheckFindingsResponse> {
+    open class func listFactCheckFindingsWithRequestBuilder(projectId: Int, factSheetId: Int? = nil, range: Int? = nil, from: Date? = nil, to: Date? = nil, status: Status_listFactCheckFindings? = nil, model: Model_listFactCheckFindings? = nil, fixed: Bool? = nil, page: Int? = nil, perPage: Int? = nil, output: Output_listFactCheckFindings? = nil, apiConfiguration: LLMPulseAPIConfiguration = LLMPulseAPIConfiguration.shared) -> RequestBuilder<FactCheckFindingsResponse> {
         let localVariablePath = "/fact_check/findings"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters: [String: any Sendable]? = nil
@@ -303,6 +311,7 @@ open class FactCheckAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         let localVariableQueryItems: [String: (wrappedValue: (any Sendable)?, isExplode: Bool)] = [
             "project_id": (wrappedValue: projectId.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "fact_sheet_id": (wrappedValue: factSheetId?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "range": (wrappedValue: range?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "from": (wrappedValue: from?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "to": (wrappedValue: to?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
@@ -322,6 +331,79 @@ open class FactCheckAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<FactCheckFindingsResponse>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
+     * enum for parameter status
+     */
+    public enum Status_listFactCheckSheets: String, Sendable, CaseIterable {
+        case draft = "draft"
+        case active = "active"
+        case archived = "archived"
+    }
+
+    /**
+     * enum for parameter output
+     */
+    public enum Output_listFactCheckSheets: String, Sendable, CaseIterable {
+        case flat = "flat"
+        case csv = "csv"
+    }
+
+    /**
+     List Fact Check fact sheets (Scale plan or above)
+     
+     - parameter projectId: (query) Project ID 
+     - parameter status: (query) draft, active or archived. Omit for all three. (optional)
+     - parameter page: (query)  (optional, default to 1)
+     - parameter perPage: (query)  (optional, default to 20)
+     - parameter output: (query) Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON. (optional)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: FactCheckSheetsResponse
+     */
+    open class func listFactCheckSheets(projectId: Int, status: Status_listFactCheckSheets? = nil, page: Int? = nil, perPage: Int? = nil, output: Output_listFactCheckSheets? = nil, apiConfiguration: LLMPulseAPIConfiguration = LLMPulseAPIConfiguration.shared) async throws(ErrorResponse) -> FactCheckSheetsResponse {
+        return try await listFactCheckSheetsWithRequestBuilder(projectId: projectId, status: status, page: page, perPage: perPage, output: output, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     List Fact Check fact sheets (Scale plan or above)
+     - GET /fact_check/sheets
+     - The project's fact sheets. A fact sheet holds the facts the brand's team set for one subject, such as its results for a period, a product launch, a policy or an event, and checks the answers to one collection's prompts against them instead of against the facts read from the website. status draft sheets check nothing yet; active sheets check answers from checks_from until checks_until, or until another sheet of the same collection replaces them; archived sheets keep their results. period is null when the facts are simply true now. Each row counts its accepted facts, the answers it checked to date and its confirmed errors. Active sheets come first, then drafts, then archived ones, the latest first. Pass an id as fact_sheet_id to GET /fact_check/summary, /fact_check/findings or /fact_check/facts for its results. Empty, with enabled false, when Fact Check is off for the project. Requires the Scale plan or above.
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - parameter projectId: (query) Project ID 
+     - parameter status: (query) draft, active or archived. Omit for all three. (optional)
+     - parameter page: (query)  (optional, default to 1)
+     - parameter perPage: (query)  (optional, default to 20)
+     - parameter output: (query) Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON. (optional)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<FactCheckSheetsResponse> 
+     */
+    open class func listFactCheckSheetsWithRequestBuilder(projectId: Int, status: Status_listFactCheckSheets? = nil, page: Int? = nil, perPage: Int? = nil, output: Output_listFactCheckSheets? = nil, apiConfiguration: LLMPulseAPIConfiguration = LLMPulseAPIConfiguration.shared) -> RequestBuilder<FactCheckSheetsResponse> {
+        let localVariablePath = "/fact_check/sheets"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        let localVariableQueryItems: [String: (wrappedValue: (any Sendable)?, isExplode: Bool)] = [
+            "project_id": (wrappedValue: projectId.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "status": (wrappedValue: status?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "page": (wrappedValue: page?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "per_page": (wrappedValue: perPage?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "output": (wrappedValue: output?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+        ]
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems(localVariableQueryItems)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<FactCheckSheetsResponse>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }

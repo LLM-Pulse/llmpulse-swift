@@ -12,19 +12,21 @@ public struct FactCheckFactsResponse: Sendable, Codable, Hashable {
     public var projectId: Int
     /** Fact Check is on for the project. When false data is empty. */
     public var enabled: Bool
+    public var factSheet: FactCheckSheetRef?
     public var filters: FactCheckFactsResponseFilters?
     /** The most facts that can be active at once */
     public var maxFacts: Int?
-    /** idle, building, ready or failed, as in GET /fact_check/summary; null while Fact Check is off */
+    /** idle, building, ready or failed, as in GET /fact_check/summary; null while Fact Check is off and for a fact sheet */
     public var factsStatus: String?
     public var factsRefreshedAt: Date?
     public var total: Int
     public var data: [FactCheckFact]
     public var requestId: String?
 
-    public init(projectId: Int, enabled: Bool, filters: FactCheckFactsResponseFilters? = nil, maxFacts: Int? = nil, factsStatus: String? = nil, factsRefreshedAt: Date? = nil, total: Int, data: [FactCheckFact], requestId: String? = nil) {
+    public init(projectId: Int, enabled: Bool, factSheet: FactCheckSheetRef? = nil, filters: FactCheckFactsResponseFilters? = nil, maxFacts: Int? = nil, factsStatus: String? = nil, factsRefreshedAt: Date? = nil, total: Int, data: [FactCheckFact], requestId: String? = nil) {
         self.projectId = projectId
         self.enabled = enabled
+        self.factSheet = factSheet
         self.filters = filters
         self.maxFacts = maxFacts
         self.factsStatus = factsStatus
@@ -37,6 +39,7 @@ public struct FactCheckFactsResponse: Sendable, Codable, Hashable {
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case projectId = "project_id"
         case enabled
+        case factSheet = "fact_sheet"
         case filters
         case maxFacts = "max_facts"
         case factsStatus = "facts_status"
@@ -52,6 +55,7 @@ public struct FactCheckFactsResponse: Sendable, Codable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(projectId, forKey: .projectId)
         try container.encode(enabled, forKey: .enabled)
+        try container.encodeIfPresent(factSheet, forKey: .factSheet)
         try container.encodeIfPresent(filters, forKey: .filters)
         try container.encodeIfPresent(maxFacts, forKey: .maxFacts)
         try container.encodeIfPresent(factsStatus, forKey: .factsStatus)

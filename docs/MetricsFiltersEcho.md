@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **collectionIds** | **[Int]** |  | [optional] 
 **domains** | **[String]** |  | [optional] 
 **countryCode** | **String** | Comma-separated country codes | [optional] 
+**locationId** | **String** | The location_id parameter as sent (one id, none, or a comma-separated list) | [optional] 
 **languageCode** | **String** | Comma-separated language codes | [optional] 
 **prompt** | **Int** | The prompt id filter | [optional] 
 **promptType** | **String** | Comma-separated prompt types | [optional] 

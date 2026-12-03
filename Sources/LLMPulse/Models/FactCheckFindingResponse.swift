@@ -40,6 +40,7 @@ public struct FactCheckFindingResponse: Sendable, Codable, Hashable {
     /** When someone marked the source of the error fixed */
     public var fixedAt: Date?
     public var projectId: Int
+    public var factSheet: FactCheckSheetRef?
     public var from: Date?
     public var to: Date?
     /** Why the claim is wrong */
@@ -74,7 +75,7 @@ public struct FactCheckFindingResponse: Sendable, Codable, Hashable {
     public var appUrl: String?
     public var requestId: String?
 
-    public init(id: Int, title: String, truth: String? = nil, topic: Topic, severity: Severity, status: Status, fixedAt: Date? = nil, projectId: Int, from: Date? = nil, to: Date? = nil, explanation: String? = nil, evidenceQuote: String? = nil, evidenceUrl: String? = nil, outdated: Bool? = nil, firstSeenAt: Date? = nil, lastSeenAt: Date? = nil, ownSite: Bool? = nil, fact: FactCheckFindingResponseAllOfFact? = nil, answers: Int, share: Double, models: [FactCheckFindingResponseAllOfModels], examples: [FactCheckFindingResponseAllOfExamples], pagesChecked: Bool? = nil, pages: [FactCheckFindingResponseAllOfPages], granularity: String? = nil, series: [FactCheckSeriesPoint], fixImpact: FactCheckFindingResponseAllOfFixImpact? = nil, appUrl: String? = nil, requestId: String? = nil) {
+    public init(id: Int, title: String, truth: String? = nil, topic: Topic, severity: Severity, status: Status, fixedAt: Date? = nil, projectId: Int, factSheet: FactCheckSheetRef? = nil, from: Date? = nil, to: Date? = nil, explanation: String? = nil, evidenceQuote: String? = nil, evidenceUrl: String? = nil, outdated: Bool? = nil, firstSeenAt: Date? = nil, lastSeenAt: Date? = nil, ownSite: Bool? = nil, fact: FactCheckFindingResponseAllOfFact? = nil, answers: Int, share: Double, models: [FactCheckFindingResponseAllOfModels], examples: [FactCheckFindingResponseAllOfExamples], pagesChecked: Bool? = nil, pages: [FactCheckFindingResponseAllOfPages], granularity: String? = nil, series: [FactCheckSeriesPoint], fixImpact: FactCheckFindingResponseAllOfFixImpact? = nil, appUrl: String? = nil, requestId: String? = nil) {
         self.id = id
         self.title = title
         self.truth = truth
@@ -83,6 +84,7 @@ public struct FactCheckFindingResponse: Sendable, Codable, Hashable {
         self.status = status
         self.fixedAt = fixedAt
         self.projectId = projectId
+        self.factSheet = factSheet
         self.from = from
         self.to = to
         self.explanation = explanation
@@ -115,6 +117,7 @@ public struct FactCheckFindingResponse: Sendable, Codable, Hashable {
         case status
         case fixedAt = "fixed_at"
         case projectId = "project_id"
+        case factSheet = "fact_sheet"
         case from
         case to
         case explanation
@@ -150,6 +153,7 @@ public struct FactCheckFindingResponse: Sendable, Codable, Hashable {
         try container.encode(status, forKey: .status)
         try container.encodeIfPresent(fixedAt, forKey: .fixedAt)
         try container.encode(projectId, forKey: .projectId)
+        try container.encodeIfPresent(factSheet, forKey: .factSheet)
         try container.encodeIfPresent(from, forKey: .from)
         try container.encodeIfPresent(to, forKey: .to)
         try container.encodeIfPresent(explanation, forKey: .explanation)

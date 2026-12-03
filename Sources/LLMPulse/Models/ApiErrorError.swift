@@ -38,6 +38,8 @@ public struct ApiErrorError: Sendable, Codable, Hashable {
         case errWebAnalyticsUpstream = "ERR_WEB_ANALYTICS_UPSTREAM"
         case errAgentTrafficNotConnected = "ERR_AGENT_TRAFFIC_NOT_CONNECTED"
         case errBingWebmasterNotConnected = "ERR_BING_WEBMASTER_NOT_CONNECTED"
+        case errLocationInUse = "ERR_LOCATION_IN_USE"
+        case errLocationAmbiguous = "ERR_LOCATION_AMBIGUOUS"
         case errInvalidParam = "ERR_INVALID_PARAM"
         case errInvalidRange = "ERR_INVALID_RANGE"
         case errLimitReached = "ERR_LIMIT_REACHED"
